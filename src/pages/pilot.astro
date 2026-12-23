@@ -37,8 +37,11 @@ import Base from "../layouts/Base.astro";
         <h2>What we need from you</h2>
         <ul>
             <li>
-                A Mac with Apple Silicon, at least 16 GB of RAM, macOS 14
-                or newer. The Mac will be running Lima continuously, so
+                A Mac with Apple Silicon, at least 16 GB of RAM, and a
+                recent macOS (<a
+                    href="https://www.sanctum.run/getting-started/requirements/"
+                    >the docs</a
+                > name the version). The Mac will be running continuously, so
                 please assume it lives in a closet or on a shelf, not on
                 your work desk.
             </li>
@@ -81,7 +84,7 @@ import Base from "../layouts/Base.astro";
         <h2>What this is not</h2>
         <p>
             This is not a beta-test program for a future SaaS. The
-            open-source core is and will remain FSL-1.1-MIT. The Family
+            open-source core is and will remain FSL-1.1-Apache-2.0. The Family
             Pass is a one-time license, no subscription. If we ever ship a
             paid Cloud Sync addon, it will be additive and optional. You
             are not test-driving a future paywall.
@@ -90,18 +93,16 @@ import Base from "../layouts/Base.astro";
         <hr />
 
         <h2>Sign up</h2>
-        <p class="muted">
-            Three minutes of form-filling. Replies inside 48 hours. The
-            cohort is small on purpose — we want to actually answer
-            everyone.
+        <p>
+            Write to
+            <a href="mailto:founders@sanctum.haus?subject=Sanctum%20pilot"
+                >founders@sanctum.haus</a
+            >. Tell us which Mac and which Firewalla you have, and what you
+            want Sanctum to do in your haus.
         </p>
-
-        <iframe
-            src="https://tally.so/embed/YOUR_TALLY_FORM_ID?alignLeft=1&hideTitle=1&transparentBackground=1"
-            width="100%"
-            height="500"
-            frameborder="0"
-            title="Sanctum Family Pass pilot signup form"
-        ></iframe>
+        <p class="muted">
+            Replies inside 48 hours. The cohort is small on purpose — we
+            want to actually answer everyone.
+        </p>
     </main>
 </Base>
