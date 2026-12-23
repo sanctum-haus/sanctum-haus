@@ -2,6 +2,7 @@
   "name": "sanctum-haus",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@10.33.0",
   "engines": {
     "node": ">=22.12.0"
   },
@@ -9,10 +10,16 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro",
-    "prebuild": "bash scripts/prebuild-install-sh.sh"
+    "astro": "astro"
   },
   "dependencies": {
-    "astro": "^6.3.1"
+    "astro": "^7.4.7"
+  },
+  "pnpm": {
+    "overrides": {
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.0",
+      "esbuild": "^0.28.1"
+    }
   }
 }
