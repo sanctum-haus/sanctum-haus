@@ -1,3 +1,6 @@
 # There is 1 installer, and it lives on sanctum.run. The old address gives the same 2 files.
 /install.sh         https://sanctum.run/install.sh         302
 /install.sh.sha256  https://sanctum.run/install.sh.sha256  302
+
+# Cloudflare keeps an asset for some days after it left the site. This ends that for 1 old picture.
+/jcrm-ui.jpg       /                                      301
