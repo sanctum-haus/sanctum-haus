@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 const title = "Sanctum · The AI council for your firm and your family.";
 
 // A link, not a form: this site has no place to save an address, and a form would lose it.
+// The 2 comments around it stop the host from hiding the address behind a script.
 const mail = "mailto:founders@sanctum.haus?subject=Tell%20me%20when%20the%20beta%20ends";
 ---
 
@@ -24,7 +25,7 @@ const mail = "mailto:founders@sanctum.haus?subject=Tell%20me%20when%20the%20beta
 
         <p>
             <a href="/install/">Install it in six steps</a>. Or write to
-            <a href={mail}>founders@sanctum.haus</a>, and we tell you when it comes
+            <!--email_off--><a href={mail}>founders@sanctum.haus</a><!--/email_off-->, and we tell you when it comes
             out of beta.
         </p>
 
@@ -146,7 +147,7 @@ const mail = "mailto:founders@sanctum.haus?subject=Tell%20me%20when%20the%20beta
 
         <h2>Get notified when the beta ends</h2>
         <p>
-            Write to <a href={mail}>founders@sanctum.haus</a>. Three emails total:
+            Write to <!--email_off--><a href={mail}>founders@sanctum.haus</a><!--/email_off-->. Three emails total:
             the beta ends, the app ships, we cross 1,000 hausholds. Then we go
             quiet.
         </p>
