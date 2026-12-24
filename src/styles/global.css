@@ -16,7 +16,8 @@
     /* Body: SF, falls back to system. Newsreader for display. */
     --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text",
         "Helvetica Neue", Arial, sans-serif;
-    --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+    /* The font comes from this site, not from Google: a visit here tells nobody else. */
+    --font-display: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
     --font-mono: "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -60,6 +61,7 @@ h1, h2, h3 {
     font-weight: 500;
     letter-spacing: -0.01em;
     line-height: 1.2;
+    text-align: left; /* justified, a long title got gaps between its words */
 }
 
 h1 {

@@ -7,17 +7,22 @@ const title = "Sanctum · The AI council for your firm and your family.";
 
 <Base
     title={title}
-    description="A multi-agent AI council that runs entirely on hardware you own. Built to operate a venture capital firm with absolute confidentiality, and robust enough to run your home."
+    description="A council of AI agents on a Mac that you own. The local model answers on that Mac, and your backup is encrypted before it leaves. Public beta, free."
 >
     <main>
-        <p class="tagline">Coming soon · founder beta</p>
+        <p class="tagline">Public beta · free</p>
 
         <h1>Your firm already has a brain.<br />It just doesn't know it yet.</h1>
 
         <p class="lede">
-            Sanctum is a council of local AI agents that runs on hardware
-            you own, operating with zero cloud dependencies. No OpenAI API bills. No "your data may be used to improve our models." 
-            Total sovereignty over your startup's secrets, your LP communications, and your family's data.
+            Sanctum is a council of AI agents on a Mac that you own. Ask the
+            council, and your words stay on that Mac. No OpenAI bill. No "your
+            data may be used to improve our models."
+        </p>
+
+        <p>
+            <a href="/install/">Install it in six steps</a>. Or leave your email,
+            and we write when it comes out of beta.
         </p>
 
         <EmailCapture listName="founders" />
@@ -25,83 +30,120 @@ const title = "Sanctum · The AI council for your firm and your family.";
         <hr />
 
         <p class="muted">
-            Built for the founder, the VC, and the parent who demands absolute privacy and is wondering when AI will finally operate on their terms.
+            Built for the founder, the VC, and the parent who want their private
+            questions to stay private.
         </p>
 
-        <h2>The Triptyq Capital Story</h2>
+        <h2>One council. Two worlds.</h2>
         <p>
-            At Triptyq Capital, we don't just invest in the future; we run our venture firm on it. 
-            Sanctum was forged in the fires of high-stakes deal flows and LP negotiations. 
-            Our agents brief us on pitch decks before board meetings, parse complex financial models, and orchestrate our entire fund's intelligence—all while remaining completely isolated from the public cloud. 
-            If it's confidential enough for our LPs, it requires Sanctum.
+            <strong>For the firm:</strong> paste the paragraph of the term sheet
+            that you would never send to a cloud. The model that reads it runs in
+            your closet.
         </p>
-
-        <h2>One Council. Two Worlds.</h2>
         <p>
-            A multi-agent architecture featuring specialized entities orchestrated through a single voice interface on your phone.
+            <strong>For the haus:</strong> ask the question that you would not ask
+            out loud. Then sleep well: your backup is encrypted, and once a week
+            Sanctum checks that it opens.
         </p>
-        
-        <h3>For the Startup & Firm</h3>
-        <ul>
-            <li><strong>Absolute Confidentiality:</strong> Analyze proprietary codebases, pitch decks, and cap tables without leaking IP to third-party models.</li>
-            <li><strong>The Briefing:</strong> Your council pre-reads your deal flow and briefs you on your commute.</li>
-            <li><strong>Institutional Memory:</strong> An encrypted, locally vectorized RAG pipeline that remembers every meeting, term sheet, and founder interaction.</li>
-        </ul>
 
-        <h3>For the Haus</h3>
+        <h2>What you get today</h2>
         <ul>
-            <li><strong>Infrastructure & Security:</strong> Enforces screen-time policies locally (even when Apple's Screen Time is flaky) and guards the network.</li>
-            <li><strong>Family Logistics:</strong> Coordinates schedules, answers your Apple Watch from the park, and acts as the ultimate home operating system.</li>
-            <li><strong>Offline Resilience:</strong> When the WiFi goes down or the cloud has an outage, your council still works.</li>
+            <li>
+                <strong>A council of seven.</strong> Seven characters, each with a
+                job of their own. Ask one, or ask them all. They answer in the
+                terminal. A page in your browser talks to the same model.
+            </li>
+            <li>
+                <strong>A model on your own Mac.</strong> One local model speaks
+                for the whole council: a 9B on a Mac with 16 GB of memory, a 27B
+                with 32 GB. A question costs $0.
+            </li>
+            <li>
+                <strong>A backup every night,</strong> if you say yes. Your Mac
+                encrypts it and sends it to your own cloud account. Once a week, Sanctum reads
+                some of your files back and compares them.
+            </li>
+            <li>
+                <strong>A way back.</strong> One encrypted file holds your keys.
+                With that file and its passphrase, your files come back on a new
+                Mac.
+            </li>
+            <li>
+                <strong>Alerts on your phone,</strong> through your own Home
+                Assistant. And Yoda on Signal, if you give him a number.
+            </li>
         </ul>
+        <p>
+            No account, and no usage data. The installer counts its steps per day
+            and country, without your name, and <code>SANCTUM_NO_TELEMETRY=1</code>
+            turns that off.
+        </p>
+        <p class="muted">
+            Claude and Gemini are optional, with your own key. What you ask them
+            leaves your Mac as you wrote it. What you ask the council does not.
+        </p>
+
+        <h2>What runs only in our own haus</h2>
+        <p>
+            The haus where we build Sanctum does more. These parts are not in the
+            download yet:
+        </p>
+        <ul>
+            <li>
+                <strong>Curfews and screen time,</strong> set at the router. A new
+                phone or a new Apple ID does not change the router.
+            </li>
+            <li>
+                <strong>A watch on the network,</strong> with a message when an
+                unknown device appears.
+            </li>
+            <li>
+                <strong>A voice.</strong> Yoda speaks there. In the download he
+                writes.
+            </li>
+            <li>
+                <strong>The app</strong> for your phone, iPad and Mac.
+            </li>
+        </ul>
+        <p>
+            A part moves into the download when a stranger can install it without
+            calling us. <a
+                href="https://www.sanctum.run/getting-started/what-is-sanctum/"
+                >This table</a
+            > keeps score.
+        </p>
 
         <hr />
 
-        <h2>What you get</h2>
-
-        <h3>Sanctum Core — free, open source</h3>
-        <ul>
-            <li>The council: eight distinct agents, voice-accessible via your phone</li>
-            <li>The cathedral: local Qwen 3.6 35B inference at 50+ tokens/sec on an M-series Mac</li>
-            <li>Force Flow: your network's nervous system; routes alerts, watches the watchers</li>
-            <li>mTLS everywhere: every internal connection mutually authenticated</li>
-            <li>No account, and no usage data. The installer counts its steps per day and country, without your name, and <code>SANCTUM_NO_TELEMETRY=1</code> turns that off.</li>
-        </ul>
-        <p class="muted">
-            License: FSL-1.1-Apache-2.0 (each version becomes Apache 2.0 after 2 years).
+        <h2>What it costs</h2>
+        <p>
+            Nothing. The council, the local model, the backup and every update are
+            free. The source of the command line is open to read, under
+            FSL-1.1-Apache-2.0: each version becomes Apache 2.0 after 2 years.
         </p>
-
-        <h3>Sanctum Founder Pass — $129, lifetime</h3>
-        <ul>
-            <li>Holocron mobile + iPad app, seamlessly syncing with your council via Tailscale</li>
-            <li>Cross-device encrypted memory sync (your own R2 / B2 bucket)</li>
-            <li>Pre-trained agent personalities and voice profiles tailored for executives</li>
-            <li>Multi-haus federation (office, chalet, in-laws, dorm rooms)</li>
-            <li>Founder support, direct email, six months</li>
-            <li><strong>Triptyq Capital Portfolio & LPs:</strong> Lifetime free access for all our portfolio founders (and yes, our LPs too 😉).</li>
-        </ul>
-        <p class="muted">One payment. No subscription. Yours forever.</p>
+        <p>
+            We plan to sell 1 thing: the app, once, for $9.99. It is not out yet.
+            No subscription. Sanctum stays complete without it. Founders in the
+            Triptyq Capital portfolio get it for free (and yes, our LPs too 😉).
+        </p>
 
         <h2>Who's behind this</h2>
         <p>
-            We are Guillaume Therien, Bertrand Nepveu, Charles Sylvestre, and Joe Tou — the four General Partners at Triptyq Capital. 
-            But more importantly, we are four dads raising kids in a rapidly accelerating technological world.
+            We are Guillaume Therien, Bertrand Nepveu, Charles Sylvestre, and Joe
+            Tou, the four General Partners at Triptyq Capital. But more
+            importantly, we are four dads raising kids in a rapidly accelerating
+            technological world.
         </p>
         <p>
-            We built Sanctum as the ultimate solution for our own work-life balance. It's the AI council that manages our venture firm by day, and protects our hausholds by night. 
-            It briefs us on our deal flow before board meetings. It answers our Apple Watches from the park. It even locks the network when our teenagers try to bypass their screen-time limits.
-        </p>
-        <p>
-            We are building Sanctum because we demand that it exists. The business
-            model is "we can't keep maintaining this for free, but we refuse
-            to make it depend on the cloud." A one-time payment for
-            premium features pays for the engineering time. The open-source core stays
-            free forever.
+            Sanctum began in one of our hausholds. There it locks the network when
+            a teenager tries to get around the curfew, and it writes to a phone
+            when something breaks. We are building it because we demand that it
+            exists, and we refuse to make it depend on the cloud.
         </p>
 
         <hr />
 
-        <h2>Get notified when v1 ships</h2>
+        <h2>Get notified when the beta ends</h2>
         <EmailCapture listName="general" />
     </main>
 </Base>
