@@ -1,8 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import EmailCapture from "../components/EmailCapture.astro";
 
 const title = "Sanctum · The AI council for your firm and your family.";
+
+// A link, not a form: this site has no place to save an address, and a form would lose it.
+const mail = "mailto:founders@sanctum.haus?subject=Tell%20me%20when%20the%20beta%20ends";
 ---
 
 <Base
@@ -21,11 +23,10 @@ const title = "Sanctum · The AI council for your firm and your family.";
         </p>
 
         <p>
-            <a href="/install/">Install it in six steps</a>. Or leave your email,
-            and we write when it comes out of beta.
+            <a href="/install/">Install it in six steps</a>. Or write to
+            <a href={mail}>founders@sanctum.haus</a>, and we tell you when it comes
+            out of beta.
         </p>
-
-        <EmailCapture listName="founders" />
 
         <hr />
 
@@ -144,6 +145,10 @@ const title = "Sanctum · The AI council for your firm and your family.";
         <hr />
 
         <h2>Get notified when the beta ends</h2>
-        <EmailCapture listName="general" />
+        <p>
+            Write to <a href={mail}>founders@sanctum.haus</a>. Three emails total:
+            the beta ends, the app ships, we cross 1,000 hausholds. Then we go
+            quiet.
+        </p>
     </main>
 </Base>
