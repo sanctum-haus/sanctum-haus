@@ -1,68 +1,45 @@
-# sanctum-haus
+# sanctum.haus
 
-Consumer / marketing site for Sanctum at https://sanctum.haus.
-Sister to the developer-facing [sanctum-docs](https://github.com/Ogilthorp3/sanctum-docs)
-at https://sanctum.run.
+[![Build](https://github.com/sanctum-haus/sanctum-haus/actions/workflows/build.yml/badge.svg)](https://github.com/sanctum-haus/sanctum-haus/actions/workflows/build.yml)
 
-## Why two domains
+This is the website at [sanctum.haus](https://sanctum.haus). It tells you what Sanctum is, and why you may want it.
 
-| | sanctum.haus (this repo) | sanctum.run (sanctum-docs) |
-|---|---|---|
-| Audience | Prepper-tech parents, podcast listeners, future Family Pass buyers | Developers, contributors, ops people |
-| Voice | Warm, narrative, slightly literary | Technical, doctrine-driven |
-| Purpose | Email capture → demo video → lifetime-pass purchase | Docs, runbooks, architecture |
+[Sanctum](https://github.com/sanctum-haus) is a private AI council on a Mac that you own. Do you want to install it? Go to [sanctum.run](https://sanctum.run).
 
-The handoff: someone clicks "Install" on `.haus`, lands on `.run`.
-Marketing-to-engineering as a domain transition.
+## Run the site on your computer
 
-## Local dev
+You need Node.js 24 and [pnpm](https://pnpm.io) 10.
 
 ```sh
 pnpm install
-pnpm dev          # localhost:4321
-pnpm build        # → dist/
-pnpm preview
+pnpm dev        # http://localhost:4321
+pnpm build      # writes the finished site to dist/
 ```
 
-## Deploy
+## Where things are
 
-GitHub Actions workflow at `.github/workflows/deploy.yml` deploys to
-Cloudflare Pages on push to `main`. Mirror of the sanctum-docs deploy
-flow. Requires repo secrets:
+| Path | What it is |
+|---|---|
+| `src/pages/` | 1 file for each page |
+| `src/layouts/`, `src/components/` | The frame, and the parts that pages share |
+| `src/styles/` | Colors, fonts, and spacing |
+| `public/` | Files that the site serves as they are |
 
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
+The site is made with [Astro](https://astro.build). It has no trackers and no cookies, and it asks no other server for fonts or scripts.
 
-Cloudflare Pages project name: `sanctum-haus`. After first push,
-create the Pages project in the Cloudflare dashboard and point the
-`sanctum.haus` apex DNS at it.
+## How a change goes live
 
-## Email capture
+1. A pull request builds the whole site.
+2. After the merge, GitHub Actions publishes `main` on Cloudflare Pages.
 
-The `EmailCapture` component POSTs to `/api/notify-me` (a Pages
-Function not yet implemented). Until that's wired, the form gracefully
-falls back to a `mailto:` to `founders@sanctum.haus` so early traffic
-still reaches a human.
+## Help
 
-When you wire the real backend, options ranked by solo-dev friction:
-
-1. **Buttondown API** (~$9/mo, simplest) — POST to their `/v1/subscribers` endpoint
-2. **ConvertKit API** — similar shape, more features
-3. **Cloudflare KV-only** (free) — store emails in a KV namespace and export them periodically. Requires writing one line of admin tooling.
-
-## Routes
-
-- `/` — landing / coming-soon (also the demo-video landing later)
-- `/notes/` — newsletter index (placeholder; first issue ships with founder beta)
-- `/press/` — press kit (placeholder; expand when the first podcast inquiry hits)
-- `/404` — gentle "lost in the haus" fallback
-
-Future:
-
-- `/showroom/` — hardware lifestyle SEO content
-- `/stories/` — customer narratives (post-launch, when there are 5+ real users)
-- `/store/` — Stripe checkout for Family Pass
+- **Something on the site is wrong:** [open an issue](https://github.com/sanctum-haus/sanctum-haus/issues/new/choose).
+- **Something is a security problem:** see [SECURITY.md](SECURITY.md).
+- **You want to send a change:** see how to [contribute](https://github.com/sanctum-haus/.github/blob/main/CONTRIBUTING.md).
 
 ## License
 
-Marketing site; not open-sourced.
+The code has the [Functional Source License](LICENSE) (FSL-1.1-ALv2). You can read, use, and change it. You may not make a competing product with it. Each version becomes Apache 2.0 after 2 years.
+
+The name Sanctum, the logo, the texts, and the pictures are not part of that license. See [NOTICE.md](NOTICE.md).

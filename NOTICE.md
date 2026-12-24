@@ -1,38 +1,22 @@
 # Notice
 
-Copyright 2026 Bertrand Nepveu / Sanctum. All rights reserved.
+Copyright 2026 Bertrand Nepveu
 
-This repository contains the marketing site and brand content for
-**Sanctum** at https://sanctum.haus. The brand voice, hero copy,
-illustrations, layout, and editorial direction are proprietary and
-not licensed for reuse.
+This repository holds 2 kinds of work.
 
-## Why no LICENSE file?
+| What | License |
+|---|---|
+| **The code:** configuration, components, styles, and scripts | [FSL-1.1-ALv2](LICENSE) |
+| **The brand:** the name Sanctum, the logo, the texts, and the pictures | All rights reserved |
 
-Marketing sites are brand assets, not open-source software. There is no
-legitimate use case for someone else to copy this site's content
-verbatim into a different product — anyone doing so would necessarily
-be impersonating the Sanctum brand, which the absence of a license
-already prohibits under default copyright.
+## What that means for you
 
-If you want to fork the Astro setup (project structure, plugin
-configuration, build pipeline) for your own marketing site, ask. The
-underlying code patterns aren't precious; the brand voice is.
+- You may learn from the code and use it in your own site.
+- You may quote our texts, as the law allows.
+- Please do not publish a copy of this site. People would think that it comes from us.
 
-## Related Sanctum repositories
+Do you want more than that? Write to founders@sanctum.haus.
 
-The rest of the Sanctum ecosystem is openly licensed:
+## Work of others
 
-- **Code** (`sanctum-cli`, `sanctum-mlx-fast`, `sanctum-rs`, `sanctum-bridge`,
-  `sanctum-gateway`, `sanctum-screen-time`, `sanctum-family-pass`,
-  `sanctum-tailscale-smart-routes`, etc.): FSL-1.1-Apache-2.0 — free
-  for personal + non-commercial + professional services use; converts
-  to plain Apache-2.0 after 2 years.
-
-- **Docs** (https://github.com/Ogilthorp3/sanctum-docs, the site behind
-  https://sanctum.run): CC-BY-4.0 for content, Apache-2.0 for source code.
-
-## Contact
-
-For licensing questions or partnership inquiries:
-https://sanctum.haus
+The fonts come from [Fontsource](https://fontsource.org) under the SIL Open Font License.
