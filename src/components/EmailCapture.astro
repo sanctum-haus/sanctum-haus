@@ -32,8 +32,8 @@ const { listName = "founders" } = Astro.props;
     <button type="submit">Notify me</button>
 </form>
 <p class="signup-note" data-default-note>
-    Three emails total: founder beta opens, public v1 ships, we cross
-    1,000 hausholds. Then we go quiet.
+    Three emails total: the beta ends, the app ships, we cross 1,000
+    hausholds. Then we go quiet.
 </p>
 
 <script>
@@ -77,9 +77,9 @@ const { listName = "founders" } = Astro.props;
                         "Notify me when Sanctum Haus ships",
                     );
                     const body = encodeURIComponent(
-                        `Hi — please add ${email} to the ${
+                        `Hi, please add ${email} to the ${
                             form.dataset.list
-                        } list.\n\n— sent from sanctum.haus`,
+                        } list.\n\nSent from sanctum.haus`,
                     );
                     window.location.href =
                         `mailto:${FALLBACK_TO}?subject=${subject}&body=${body}`;

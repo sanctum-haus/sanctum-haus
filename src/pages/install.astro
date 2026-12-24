@@ -80,9 +80,8 @@ curl -fsSLO https://sanctum.run/install.sh.sha256`}</code></pre>
         <h3>6. Save your backup key</h3>
         <pre><code>{`sanctum keys backup ~/Desktop/sanctum-keys.enc`}</code></pre>
         <p>
-            Move that file, and a copy of
-            <code>~/.sanctum/instance.yaml</code>, to a USB drive or to your
-            password manager. Without the key, nobody can open the backup if
+            Move that file to a USB drive or to your password manager. The
+            address of your backup is in it too. Without the key, nobody can open the backup if
             you lose this Mac. There is no recovery email. This is the price
             of running on hardware you actually own.
         </p>
@@ -108,11 +107,11 @@ curl -fsSLO https://sanctum.run/install.sh.sha256`}</code></pre>
             </li>
         </ul>
         <p>
-            Do you have a Firewalla? Pair it next, so Sanctum can actually
-            enforce your schedules. The walkthrough is in
-            <a href="https://www.sanctum.run/getting-started/firewalla-pairing/"
-                >the docs</a
-            >. If something fails, <a
+            Do you have a Firewalla? <a
+                href="https://www.sanctum.run/getting-started/firewalla-pairing/"
+                >The bridge to it</a
+            > is not in the download yet, so a new install cannot enforce a
+            curfew. If something fails, <a
                 href="https://www.sanctum.run/getting-started/troubleshooting/"
                 >Troubleshooting</a
             > has the symptoms of the first day.
