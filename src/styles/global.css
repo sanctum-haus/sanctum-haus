@@ -83,6 +83,12 @@ p, li {
     color: var(--fg);
 }
 
+/* A long command breaks. On a phone each part of it must be seen. */
+pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
 p {
     margin: 0 0 1rem;
 }
