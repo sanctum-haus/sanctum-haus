@@ -19,3 +19,12 @@ test("the game writes no style inside of HTML: the header of the site forbids it
   assert.match(read("public/_headers"), /style-src 'self'/);
   for (const f of readdirSync(new URL("../src/game", import.meta.url), { recursive: true, encoding: "utf8" })) if (f.endsWith(".ts")) assert.doesNotMatch(read(`src/game/${f}`), /<[^>]* style=|setAttribute\("style/, f);
 });
+
+test("the host adds nothing to our pages: without no-transform it puts its own visitor counter into each one", () => {
+  const blocks = read("public/_headers").split(/\n(?=\/)/);
+  const all = blocks.filter((b) => b.startsWith("/*\n"));
+  assert.equal(all.length, 1, "a second block with the same path takes the place of the first one");
+  assert.match(all[0], /^  Cache-Control: .*\bno-transform\b/m);
+  assert.match(all[0], /script-src 'self';/);
+  assert.match(blocks.find((b) => b.startsWith("/_astro/*\n")) ?? "", /! Cache-Control\n  Cache-Control: public, max-age=31536000, immutable/, "the game's files keep their own time");
+});
