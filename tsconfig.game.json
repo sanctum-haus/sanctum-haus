@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": []
   },
-  "include": ["src/game/**/*.ts", "functions/**/*.ts"]
+  "include": ["src/game/**/*.ts", "src/council/**/*.ts", "functions/**/*.ts"]
 }

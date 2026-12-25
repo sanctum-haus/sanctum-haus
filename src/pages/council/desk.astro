@@ -1,0 +1,25 @@
+---
+// The desk of the owner. It opens with /council/desk/#key, which guest-council.py makes. Without the key there is nothing here.
+import "../../council/page.css";
+import Base from "../../layouts/Base.astro";
+---
+
+<Base
+    title="The desk · Sanctum Haus"
+    description="Here the owner of the house reads what guests say to the council."
+    unlisted
+>
+    <main class="council desk">
+        <h1>Your desk</h1>
+        <p class="lede" id="waits">Knocking at the door ...</p>
+        <p class="note" id="asleep" hidden>The Mac does not call right now. Your word waits for it.</p>
+        <p class="note">
+            With a yes, 4 seats hear these words behind your own plans: Claude, Gemini and
+            Grok. It is you who asks them, so read first.
+        </p>
+        <div id="papers"></div>
+    </main>
+    <script>
+        import "../../council/desk.ts";
+    </script>
+</Base>
