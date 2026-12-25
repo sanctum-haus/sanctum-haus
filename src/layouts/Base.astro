@@ -11,6 +11,8 @@ interface Props {
     over?: boolean;
     /** The picture that a chat shows with the address: a file in public/, 1200 x 630. */
     picture?: { file: string; type: string; alt: string };
+    /** Search engines leave the page out. Whoever has the link still finds it. */
+    unlisted?: boolean;
 }
 
 const {
@@ -20,6 +22,7 @@ const {
     crossLinkHref = "https://www.sanctum.run/",
     over = false,
     picture = { file: "og-image.png", type: "image/png", alt: "Sanctum" },
+    unlisted = false,
 } = Astro.props;
 const shared = `https://sanctum.haus/${picture.file}`;
 ---
@@ -31,6 +34,7 @@ const shared = `https://sanctum.haus/${picture.file}`;
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={description} />
         <meta name="color-scheme" content="dark" />
+        {unlisted && <meta name="robots" content="noindex" />}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <title>{title}</title>
         <meta property="og:title" content={title} />

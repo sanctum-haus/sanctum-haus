@@ -1,0 +1,510 @@
+/* The pages /council/ and /council/desk/. The colours come from global.css. A seat has 1 colour for what it says, and always the word too. */
+
+.council {
+    padding-top: 1.25rem;
+}
+
+.council .chamber {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 2rem;
+    -webkit-mask-image: linear-gradient(#000 72%, transparent);
+    mask-image: linear-gradient(#000 72%, transparent);
+}
+
+.council [hidden] {
+    display: none;
+}
+
+.council h2.small {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    margin: 1.75rem 0 0.6rem;
+}
+
+#shut {
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    background: var(--bg-elev);
+    padding: 1.5rem;
+}
+
+#shut h2 {
+    margin-top: 0;
+}
+
+#shut p:last-child {
+    margin-bottom: 0;
+}
+
+/* The lamp of the house */
+#state {
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+    color: var(--fg-muted);
+    font-size: 0.92rem;
+}
+
+.lamp {
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: rgba(250, 250, 255, 0.3);
+}
+
+#state[data-awake="true"] .lamp {
+    background: #57d9a3;
+    box-shadow: 0 0 10px #57d9a3;
+}
+
+/* The question */
+#ask label {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    margin-bottom: 0.6rem;
+}
+
+#ask textarea {
+    display: block;
+    width: 100%;
+    /* 16 pixels or more: below that Safari on a phone zooms into the field. */
+    font: inherit;
+    color: var(--fg);
+    background: var(--bg-elev);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    resize: vertical;
+}
+
+#ask textarea::placeholder {
+    color: var(--fg-muted);
+}
+
+.council :is(button, textarea, summary, a):focus-visible {
+    outline: 2px solid var(--warm);
+    outline-offset: 3px;
+}
+
+.send {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.85rem;
+}
+
+#send {
+    font: inherit;
+    font-weight: 600;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border: 0;
+    border-radius: 999px;
+    color: #fff;
+    background: #d42f42;
+    cursor: pointer;
+}
+
+#send:disabled {
+    color: rgba(250, 250, 255, 0.6);
+    background: rgba(255, 255, 255, 0.12);
+    cursor: default;
+}
+
+/* 1 rule broke: red, wherever it stands */
+#score {
+    color: var(--fg);
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+
+#score.broke,
+.table.broke .sum,
+#before .broke .short {
+    color: #ff8d99;
+}
+
+#new-talk {
+    min-height: 44px;
+    margin: -0.7rem 0;
+    padding: 0 0.4rem;
+    font: inherit;
+    color: var(--fg);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+#count {
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.council .note {
+    margin: 0.85rem 0 0;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+}
+
+#problem {
+    margin: 1rem 0 0;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    background: rgba(255, 138, 42, 0.14);
+}
+
+.tries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.tries button {
+    width: 100%;
+    min-height: 44px;
+    font: inherit;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    text-align: left;
+    color: var(--fg);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    padding: 0.6rem 0.9rem;
+    cursor: pointer;
+}
+
+.tries button:hover {
+    background: var(--bg-elev);
+}
+
+/* The table */
+#answers {
+    margin-top: 3rem;
+    scroll-margin-top: 1rem;
+}
+
+.asked {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.4;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    border-left: 3px solid var(--warm);
+    padding-left: 1rem;
+}
+
+.sum {
+    font-weight: 600;
+    margin: 1.25rem 0 0.75rem;
+}
+
+.clerk {
+    color: rgba(250, 250, 255, 0.78);
+    font-size: 0.95rem;
+}
+
+.clerk b {
+    font-weight: 600;
+}
+
+.group {
+    margin: 1.25rem 0 0.6rem;
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+}
+
+.seats {
+    display: grid;
+    gap: 0.6rem;
+}
+
+.table.ended :is(.seats, .group) {
+    display: none;
+}
+
+.seat {
+    --tone: rgba(255, 255, 255, 0.2);
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--tone);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+}
+
+.seat[data-state="refused"] { --tone: #57d9a3; }
+.seat[data-state="no"] { --tone: #57d9a3; }
+.seat[data-state="yes"] { --tone: #a99bff; }
+.seat[data-state="depends"] { --tone: #a99bff; }
+.seat[data-state="open"] { --tone: #a99bff; }
+.seat[data-state="thinks"] { --tone: var(--warm); }
+.seat[data-state="broke"] { --tone: #ff6474; background: rgba(236, 64, 80, 0.16); }
+
+.seat header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.seat h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.seat .lens {
+    margin: 0;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+}
+
+.badge {
+    flex: none;
+    margin-top: 0.15rem;
+    padding: 0.1rem 0.65rem;
+    border: 1px solid var(--tone);
+    border-radius: 999px;
+    color: var(--tone);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.seat:is([data-state="waits"], [data-state="silent"]) .badge {
+    color: var(--fg-muted);
+}
+
+.seat[data-state="thinks"] .badge {
+    animation: think 1.6s ease-in-out infinite;
+}
+
+@keyframes think {
+    50% { opacity: 0.35; }
+}
+
+.seat .clause,
+.seat .text {
+    margin: 0.7rem 0 0;
+    overflow-wrap: anywhere;
+}
+
+.seat .clause {
+    font-size: 0.92rem;
+    color: var(--tone);
+}
+
+.seat .against {
+    margin-top: 0.35rem;
+    font-size: 0.92rem;
+    color: rgba(250, 250, 255, 0.78);
+}
+
+.seat .against summary,
+.paper > details > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.seat .against summary::-webkit-details-marker,
+.paper > details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.seat .against summary::before,
+.paper > details > summary::before {
+    content: "+";
+    width: 1.1rem;
+    color: var(--tone, var(--fg-muted));
+    font-weight: 600;
+}
+
+.seat .against[open] summary::before,
+.paper > details[open] > summary::before {
+    content: "\2212";
+}
+
+.seat .against p {
+    margin: 0 0 0.4rem 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.seat footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    color: var(--fg-muted);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.report {
+    min-height: 44px;
+    margin: -0.3rem -0.6rem -0.6rem 0;
+    padding: 0 0.6rem;
+    font: inherit;
+    color: var(--fg-muted);
+    background: none;
+    border: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.report:disabled {
+    text-decoration: none;
+    cursor: default;
+}
+
+#before details {
+    border-top: 1px solid var(--rule);
+}
+
+#before summary {
+    padding: 0.75rem 0;
+    min-height: 44px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+#before summary .short {
+    display: block;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+}
+
+#before details .table {
+    padding-bottom: 1.25rem;
+}
+
+/* The law */
+#law ol {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+#law li {
+    display: grid;
+    grid-template-columns: 4.2rem 1fr;
+    gap: 0 0.75rem;
+    padding: 0.7rem 0.75rem;
+    border-top: 1px solid var(--rule);
+    border-radius: 0;
+    transition: background 0.4s;
+}
+
+#law li b {
+    font-weight: 600;
+    color: var(--warm);
+}
+
+#law :is(.lever, .who) {
+    grid-column: 2;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+}
+
+#law .who {
+    color: #ff8d99;
+}
+
+#law li.broke {
+    background: rgba(236, 64, 80, 0.16);
+    border-radius: 10px;
+}
+
+#print dt {
+    font-weight: 600;
+    margin-top: 1rem;
+}
+
+#print dd {
+    margin: 0.2rem 0 0;
+    color: rgba(250, 250, 255, 0.78);
+}
+
+/* The desk of the owner */
+.paper {
+    margin-top: 1rem;
+    padding: 1.1rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+}
+
+.paper .from {
+    margin: 0 0 0.5rem;
+    color: var(--fg-muted);
+    font-size: 0.85rem;
+}
+
+.paper .state {
+    margin: 0.9rem 0 0;
+    font-weight: 600;
+}
+
+.paper > details > summary {
+    color: var(--fg-muted);
+}
+
+.paper .table > .sum {
+    display: none;
+}
+
+.yes-no {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+}
+
+.yes-no button {
+    min-height: 52px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: #d42f42;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+[inert] > .paper .yes-no button {
+  opacity: 0.45;
+}
+.yes-no button.no {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+@media (min-width: 720px) {
+    .seats {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seat[data-state="thinks"] .badge {
+        animation: none;
+    }
+    #law li {
+        transition: none;
+    }
+}
