@@ -9,6 +9,11 @@ export default defineConfig({
     compressHTML: true,
     build: {
         format: "directory",
+        // The page headers (public/_headers) allow no script and no style inside a page.
+        inlineStylesheets: "never",
+    },
+    vite: {
+        build: { assetsInlineLimit: 0 },
     },
     devToolbar: {
         enabled: false,

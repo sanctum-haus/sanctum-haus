@@ -10,11 +10,14 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "node --test \"test/*.test.ts\"",
+    "check": "tsc -p tsconfig.game.json"
   },
   "dependencies": {
     "@fontsource-variable/newsreader": "5.3.1",
-    "astro": "^7.4.7"
+    "astro": "^7.4.7",
+    "three": "0.188.0"
   },
   "pnpm": {
     "overrides": {
@@ -22,5 +25,9 @@
       "domutils": "^4.1.0",
       "esbuild": "^0.28.1"
     }
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2"
   }
 }

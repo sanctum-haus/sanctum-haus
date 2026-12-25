@@ -1,0 +1,17 @@
+# Cloudflare Pages: the finished pages from dist/, and 1 small function for the board of the game (functions/api/board.ts).
+# The ids are names and no secrets: nobody can open a database with them.
+name = "sanctum-haus"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+# The board. To set a database up, 1 time: wrangler d1 execute sanctum-haus-board --remote --file db/board.sql
+[[d1_databases]]
+binding = "DB"
+database_name = "sanctum-haus-board"
+database_id = "8c23efbc-5e9b-469a-88ea-7e9eabcaeccf"
+
+# A preview has its own board. Its raids do not belong beside the real ones.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "sanctum-haus-board-preview"
+database_id = "478f5533-0572-4170-97ff-d405ff2457d1"

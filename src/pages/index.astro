@@ -1,7 +1,89 @@
 ---
 import Base from "../layouts/Base.astro";
+import Game from "../components/Game.astro";
+import harvester from "../assets/game/harvester.webp";
+import truck from "../assets/game/truck.webp";
+import outage from "../assets/game/outage.webp";
+import terms from "../assets/game/terms.webp";
+import sunset from "../assets/game/sunset.webp";
+import coffee from "../assets/game/coffee.webp";
 
-const title = "Sanctum · The AI council for your firm and your family.";
+const title = "Sanctum · Build your base. Hold it till sunrise.";
+
+// Each case has a source that you can open. The game itself names no company.
+const cases = [
+    {
+        picture: harvester,
+        name: "The harvester",
+        text: "In 2025 a court made OpenAI keep ChatGPT chats that users had deleted. OpenAI fought the order. It lasted from May to September.",
+        sources: [
+            ["the court order", "https://storage.courtlistener.com/recap/gov.uscourts.nysd.612697/gov.uscourts.nysd.612697.551.0.pdf"],
+            ["OpenAI", "https://openai.com/index/response-to-nyt-data-demands/"],
+        ],
+        here: "What you ask the council stays on your Mac.",
+    },
+    {
+        picture: truck,
+        name: "The collector",
+        text: "In September 2025 Amazon agreed to pay $2.5 billion. The claim: it signed up millions of people for Prime without their consent.",
+        sources: [["Federal Trade Commission", "https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon"]],
+        here: "Sanctum is free. A question costs $0.",
+    },
+    {
+        picture: outage,
+        name: "The outage",
+        text: "On September 3, 2026, ChatGPT, Claude and Grok had outages on the same morning.",
+        sources: [
+            ["OpenAI", "https://status.openai.com/incidents/01M1KWEDH417T2CF44YYHZDFCR/write-up"],
+            ["Anthropic", "https://status.claude.com/incidents/461yvfrzpwtt"],
+            ["Engadget", "https://www.engadget.com/2250789/spacexai-apologizes-for-outage-that-affected-grok-and-other-compute-partners/"],
+        ],
+        here: "The cloud is down. Your council still answers.",
+    },
+    {
+        picture: terms,
+        name: "The Terms of Service",
+        text: "Since April 24, 2026, GitHub may train its AI on what people type into a personal Copilot, unless they opt out. In a 2023 survey, 56 percent of Americans said they always, almost always or often click “agree” without reading privacy policies.",
+        sources: [
+            ["GitHub", "https://github.blog/news-insights/company-news/updates-to-github-copilot-interaction-data-usage-policy/"],
+            ["Pew Research Center", "https://www.pewresearch.org/short-reads/2023/10/18/key-findings-about-americans-and-data-privacy/"],
+        ],
+        here: "No account with us. Your version keeps its rules.",
+    },
+    {
+        picture: sunset,
+        name: "The switch-off",
+        text: "Humane sold an AI pin for $699. In February 2025 its users got 10 days of notice. Then the servers went off.",
+        sources: [
+            ["Engadget", "https://www.engadget.com/ai/all-of-humanes-ai-pins-will-stop-working-in-10-days-225643798.html"],
+            ["TechCrunch", "https://techcrunch.com/2025/02/18/humanes-ai-pin-is-dead-as-hp-buys-startups-assets-for-116m/"],
+        ],
+        here: "If we disappear, it keeps running.",
+    },
+    {
+        picture: coffee,
+        name: "The coffee",
+        text: "In a survey of 7,000 adults in 2025, 19 percent said that they rarely or never back up their important data.",
+        sources: [["National Cybersecurity Alliance, page 83", "https://storage.googleapis.com/msgsndr/lERA39ra2e5zuFW7CGfh/media/68dff993bb793a7ed33125f7.pdf#page=83"]],
+        here: "1 key file, your passphrase, a new Mac. Your documents come back.",
+    },
+];
+
+// The whole game as text: for people who do not play, and for screen readers.
+const twelve = [
+    "The Cloud smiles. His guards for your haus are free. Just tap.",
+    "3 free turrets drop from the sky. You press I AGREE. It has 47 pages, and you read none of them.",
+    "The gate opens. The thieves come, and your turrets salute them: WELCOME, PARTNERS!",
+    "You say NO. But NO is a premium feature. They carry out your photos, your diary and your savings.",
+    "Free is over. Then the internet goes down, and the turrets go limp. Nothing here was yours, not even the NO.",
+    "A small Mac lands beside the haus. It is yours. So is the word NO.",
+    "Tonight they come back: cookies, trackers, harvesters, bills, ads, fake grandmas and a price hike.",
+    "Each tap is a NO. 7 seats of the council say it with you. When the meter is full, they vote. 7 of 7 is unanimous.",
+    "Too easy? Bring more of them, and their points feed a piggy bank. 1 thing gone for good, and the pig is gone too.",
+    "Terry N. Conditions brings boxes that he has checked for you. You uncheck them.",
+    "Then The Cloud comes himself. He hangs on 3 cables, and you pull the plugs. He was just somebody else’s computer.",
+    "The sun rises over your haus. Everybody had the same raid tonight, so you see who did it best.",
+];
 
 // A link, not a form: this site has no place to save an address, and a form would lose it.
 // The 2 comments around it stop the host from hiding the address behind a script.
@@ -10,12 +92,15 @@ const mail = "mailto:founders@sanctum.haus?subject=Tell%20me%20when%20the%20beta
 
 <Base
     title={title}
-    description="A council of AI agents on a Mac that you own. The local model answers on that Mac, and your backup is encrypted before it leaves. Public beta, free."
+    description="A council of AI agents on a Mac that you own, and a game about it: hold your haus against The Cloud till sunrise. The local model answers on that Mac, and your backup is encrypted before it leaves. Public beta, free."
+    picture={{ file: "og-game.jpg", type: "image/jpeg", alt: "Build your base. Hold it till sunrise. Hooded figures with golden crowns guard a small haus in the snow. A smiling cloud on 3 cables drops cookies on them. A free game. 5 minutes. Same raid for everybody tonight." }}
+    over
 >
-    <main>
-        <p class="tagline">Public beta · free</p>
+    <Game />
+    <main id="facts">
+        <p class="tagline">Now without the monsters · Public beta · free</p>
 
-        <h1>Your firm already has a brain.<br />It just doesn't know it yet.</h1>
+        <h2 class="first">Your firm already has a brain.<br />It just doesn't know it yet.</h2>
 
         <p class="lede">
             Sanctum is a council of AI agents on a Mac that you own. Ask the
@@ -24,17 +109,93 @@ const mail = "mailto:founders@sanctum.haus?subject=Tell%20me%20when%20the%20beta
         </p>
 
         <p>
-            <a href="/install/">Install it in six steps</a>. Or write to
+            <a href="/install/">Install it in six steps</a>. It needs a Mac with
+            Apple Silicon, macOS 15 or newer, and 16 GB of memory for the model.
+            Or write to
             <!--email_off--><a href={mail}>founders@sanctum.haus</a><!--/email_off-->, and we tell you when it comes
             out of beta.
         </p>
-
-        <hr />
 
         <p class="muted">
             Built for the founder, the VC, and the parent who want their private
             questions to stay private.
         </p>
+
+        <p class="script">
+            The words in the game are a script. The real answers come from the
+            model on your Mac. The game stops cookies and trackers. Sanctum does
+            not: it answers questions and makes backups.
+        </p>
+        <details class="twelve">
+            <summary>The game in 12 lines</summary>
+            <ol>
+                {twelve.map((line) => <li>{line}</li>)}
+            </ol>
+        </details>
+
+        <hr />
+
+        <h2>The enemies are real</h2>
+        <p>We made up the big truck teeth. We did not make up these.</p>
+        <ul class="cases">
+            {
+                cases.map((c) => (
+                    <li>
+                        <img src={c.picture.src} width="280" height="210" loading="lazy" decoding="async" alt="" />
+                        <div>
+                            <h3>{c.name}</h3>
+                            <p>{c.text}</p>
+                            <p class="source">
+                                {c.sources.length > 1 ? "Sources: " : "Source: "}
+                                {c.sources.map(([name, href], i) => (
+                                    <Fragment><a href={href} rel="noopener">{name}</a>{i < c.sources.length - 1 ? ", " : ""}</Fragment>
+                                ))}
+                            </p>
+                            <p class="here">{c.here}</p>
+                        </div>
+                    </li>
+                ))
+            }
+        </ul>
+
+        <h2>What a skeptic asks</h2>
+        <dl class="asks">
+            <dt>"So it protects my network?"</dt>
+            <dd>
+                No. It blocks no trackers, stops no hackers and filters nothing.
+                It answers questions and makes backups.
+            </dd>
+            <dt>"Your backup is rented too."</dt>
+            <dd>
+                Yes. The cloud holds the box, and you hold the key. We cannot open
+                it.
+            </dd>
+            <dt>"You use GitHub, Google and Cloudflare yourselves."</dt>
+            <dd>
+                Yes. <a href="https://github.com/sanctum-haus/sanctum-cli">The
+                source</a> is on GitHub, the alerts to your phone go through
+                Google, and this page comes from Cloudflare. What you ask the
+                council goes to none of them.
+            </dd>
+            <dt>"Is it as good as ChatGPT?"</dt>
+            <dd>
+                We do not say that. It is a smaller model, and it runs on your
+                desk. For a hard question you can add your own key for Claude or
+                Gemini. Then that question leaves your Mac, and you know it.
+            </dd>
+            <dt>"It is free, so I am the product."</dt>
+            <dd>
+                We count installs and Macs, without names, and you can turn that
+                off. We never get your questions, your files or your backup.
+            </dd>
+            <dt>"What if I lose the key file?"</dt>
+            <dd>
+                Make a new one while your Mac still works, with
+                <code>sanctum keys backup ~/Desktop/sanctum-keys.enc</code>. If
+                the Mac is gone too, nobody can open the backup, not even you.
+                So put the file in a safe place first. Then drink your coffee.
+            </dd>
+        </dl>
 
         <h2>One council. Two worlds.</h2>
         <p>
@@ -87,6 +248,36 @@ const mail = "mailto:founders@sanctum.haus?subject=Tell%20me%20when%20the%20beta
             Claude and Gemini are optional, with your own key. What you ask them
             leaves your Mac as you wrote it. What you ask the council does not,
             unless you move a seat there yourself.
+        </p>
+
+        <h2>What leaves your Mac anyway</h2>
+        <ol>
+            <li>
+                <strong>Your backup,</strong> encrypted, to your own cloud account.
+                Only the GitHub option keeps a readable copy of your dotfiles.
+            </li>
+            <li>
+                <strong>A count</strong> of the install steps, and the version
+                checks, without your name.
+            </li>
+            <li>
+                <strong>Requests for downloads:</strong> Homebrew, GitHub, PyPI, npm,
+                Hugging Face and nodejs.org.
+            </li>
+            <li>
+                <strong>Your messages</strong> to Yoda on Signal, and your alerts.
+                Google can read the alerts.
+            </li>
+            <li>
+                <strong>Your questions</strong> to Claude or Gemini, if you add a
+                key.
+            </li>
+        </ol>
+        <p>
+            Numbers 1, 4 and 5 leave only after you set them up. <a
+                href="https://www.sanctum.run/operations/privacy/"
+                >The full table</a
+            > says for each line if you can turn it off, and how.
         </p>
 
         <h2>What runs only in our own haus</h2>
@@ -160,5 +351,118 @@ const mail = "mailto:founders@sanctum.haus?subject=Tell%20me%20when%20the%20beta
             the beta ends, the app ships, we cross 1,000 hausholds. Then we go
             quiet.
         </p>
+
+        <p class="muted small">
+            No account, no email address, no cookie. The game saves on your
+            device: your best scores, your player names, a random number, your
+            pace, that you have seen the story, the points of a raid that you
+            have not ended, and the day on which you saw a tip.
+        </p>
+        <p class="muted small more">
+            If you press “Put me on the board”, you send us a run. Then
+            everybody can see the name, your scores, your wave and the day,
+            until you press “Take me off the board” on the end card, in the same
+            browser. We keep your taps for about 2 weeks, to check the run, and
+            a fingerprint of the random number, which keeps the name yours for
+            that night. For 1 day we count the new names from each group of
+            networks, so that no program can fill the board. There are 1,024
+            groups for the whole world, so a group is not your address.
+        </p>
+        <p class="muted small more">
+            Cloudflare hosts this site. It sees that you came, like any host.
+            Three.js draws the game. <a href="/licenses.txt">Licenses</a>
+        </p>
     </main>
 </Base>
+
+<style>
+    #facts {
+        scroll-margin-top: 0;
+    }
+    .first {
+        margin-top: 0;
+        font-size: clamp(2.2rem, 5vw, 3.2rem);
+        text-wrap: balance;
+    }
+    .cases {
+        list-style: none;
+        margin: 1.5rem 0 0;
+        padding: 0;
+    }
+    .cases li {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 1.5rem;
+        align-items: center;
+        padding: 1.5rem 0;
+        border-top: 1px solid var(--rule);
+    }
+    .cases img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+    .cases h3 {
+        margin: 0 0 0.35rem;
+    }
+    .cases p {
+        margin: 0 0 0.35rem;
+    }
+    .cases .source {
+        font-size: 0.85rem;
+        color: var(--fg-muted);
+    }
+    .cases .source a {
+        color: var(--fg-muted);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    .cases .here {
+        color: #6cf0e1;
+        margin: 0.6rem 0 0;
+    }
+    .script {
+        margin: 2rem 0 0.75rem;
+    }
+    .twelve summary {
+        cursor: pointer;
+        width: fit-content;
+        padding: 0.35rem 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    .twelve ol {
+        margin: 0.75rem 0 0;
+        padding-left: 1.6rem;
+    }
+    .twelve li,
+    main ol > li {
+        margin: 0 0 0.45rem;
+    }
+    .small {
+        font-size: 0.875rem;
+        margin-top: 2rem;
+    }
+    .more {
+        margin-top: 0.75rem;
+    }
+    .asks {
+        margin: 0;
+    }
+    .asks dt {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        margin: 1.5rem 0 0.3rem;
+    }
+    .asks dd {
+        margin: 0;
+        color: rgba(250, 250, 255, 0.78);
+    }
+    @media (max-width: 600px) {
+        .cases li {
+            grid-template-columns: 96px 1fr;
+            gap: 1rem;
+            align-items: start;
+        }
+    }
+</style>

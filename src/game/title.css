@@ -1,0 +1,182 @@
+/* The first page of the game: words in the sky, the base in the middle, the button below it.
+   All of this is plain HTML. It is there before the game is loaded, and without JavaScript. */
+
+.g-still { position: absolute; inset: 0; }
+.g-still img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; display: block; }
+
+.g-title { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: 62px 20px max(20px, env(safe-area-inset-bottom)); pointer-events: none; transition: opacity 0.35s; }
+.g-title::before, .g-title::after { content: ""; position: absolute; left: 0; right: 0; z-index: -1; }
+.g-title::before { top: 0; height: 44%; background: linear-gradient(180deg, rgb(9 3 26 / 0.62), rgb(9 3 26 / 0.3) 55%, transparent); }
+.g-title::after { bottom: 0; height: 32%; background: linear-gradient(0deg, rgb(9 3 26 / 0.86), rgb(9 3 26 / 0.4) 52%, transparent); }
+.g-title > * { pointer-events: auto; }
+.g-title h1 { font: 500 clamp(39px, 6.1vw, 88px) / 1 var(--serif); letter-spacing: -0.025em; margin: 0; color: #fff; text-align: center; text-wrap: balance; text-shadow: 0 2px 30px rgb(9 3 26 / 0.7); }
+.g-title p { margin: 0; text-wrap: balance; }
+.g-title .kick { font: 700 12px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); margin-bottom: 20px; }
+/* White roofs stand behind it. */
+.g-title .why { font: 500 clamp(16px, 1.5vw, 20px) / 1.4 var(--sans); color: #e8edfa; max-width: 34em; margin: 14px auto 0; text-shadow: 0 0 5px rgb(9 3 26 / 0.85), 0 1px 14px #09031a; }
+.g-title .g-row { margin: 0 0 12px; }
+.g-title .g-btn { min-height: 58px; font-size: 19px !important; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+/* Behind it lies snow, and white on white is no word. */
+.g-title .g-btn:not(.main) { background: rgb(10 14 34 / 0.72) !important; border: 1px solid rgb(255 255 255 / 0.35); }
+.g-title .g-btn:not(.main):hover { background: rgb(38 46 84 / 0.85) !important; }
+.g-title .g-btn.main { min-width: 190px; box-shadow: 0 10px 40px rgb(52 217 199 / 0.35); }
+.g-title .g-btn svg { width: 19px; height: 19px; vertical-align: -3px; margin-right: 9px; }
+.g-title .g-btn[aria-busy="true"] { cursor: progress; }
+/* A line that runs along the button. The graphics chip moves it alone, so it goes on while the page works. */
+.g-title .g-btn[aria-busy="true"]::after { content: ""; position: absolute; left: 0; bottom: 0; width: 40%; height: 4px; background: currentcolor; opacity: 0.55; animation: g-wait 0.9s ease-in-out infinite alternate; }
+@keyframes g-wait { from { transform: translateX(-20%); } to { transform: translateX(170%); } }
+.g-title .lead { font: 700 17px/1.35 var(--sans); color: #ffd98a; width: fit-content; min-height: calc(1.35em + 8px); margin: 0 auto 6px; padding: 4px 14px; border-radius: 12px; }
+.g-title .lead:not(:empty) { background: rgb(10 14 34 / 0.72); }
+/* The race: the leader runs at the right, in front of the flag. */
+.g-title .race { position: relative; display: flex; justify-content: center; list-style: none; width: min(440px, 100%); margin: 0 auto 10px; padding: 0; }
+.game.soon .race { min-height: calc(var(--face) + 39px); }
+.g-title .race { --face: 36px; --track: calc(var(--face) + 11px); padding-right: 22px; }
+.game.dared .race, .game.dared .lead { display: none; }
+.g-title .race:not(:empty)::before { content: ""; position: absolute; left: 2%; right: 12px; top: var(--track); height: 3px; border-radius: 2px; background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.5) 0 10px, transparent 10px 18px); }
+/* The finish. */
+.g-title .race:not(:empty)::after { content: ""; position: absolute; right: 0; top: 0; width: 20px; height: 16px; border-left: 3px solid #e8edfa; border-bottom: calc(var(--track) - 13px) solid transparent; box-sizing: content-box; background: repeating-conic-gradient(#fff 0 25%, #14162c 0 50%) 0 0 / 10px 10px padding-box; }
+.g-title .run { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; height: calc(var(--face) + 39px); }
+.g-title .face { position: relative; display: block; width: var(--face); height: var(--face); margin-top: 8px; border-radius: 50%; overflow: hidden; border: 2px solid rgb(255 255 255 / 0.55); box-shadow: 0 3px 10px rgb(0 0 0 / 0.5); }
+.g-title .face svg { display: block; width: 100%; height: 100%; }
+.g-title .run .face { animation: g-trot 0.42s ease-in-out infinite alternate; }
+.g-title .run:nth-child(even) .face { animation-delay: -0.21s; }
+.g-title .run:nth-child(3n) .face { animation-delay: -0.33s; }
+@keyframes g-trot { from { transform: translateY(1px) rotate(-3deg); } to { transform: translateY(-4px) rotate(3deg); } }
+.g-title .first .face { width: calc(var(--face) + 8px); height: calc(var(--face) + 8px); margin-top: 0; border-color: #ffd98a; box-shadow: 0 0 0 3px rgb(255 217 138 / 0.25), 0 3px 14px rgb(0 0 0 / 0.5); }
+.g-title .me .face { border-color: var(--teal); box-shadow: 0 0 0 3px rgb(52 217 199 / 0.35); }
+.g-title .run b { position: absolute; top: var(--track); translate: 0 -40%; padding: 2px 5px; border-radius: 5px; font: 800 9.5px/1 var(--mono); letter-spacing: 0.06em; background: #2c3a52; color: #cfe0f5; }
+.g-title .run.me b { background: var(--teal); color: #04211f; font-size: 11px; }
+.g-title .run b.none { display: none; }
+.g-title .pts { margin-top: auto; font: 700 13px/1 var(--sans); font-variant-numeric: tabular-nums; color: #dfe6f6; text-shadow: 0 1px 8px #09031a, 0 0 3px #09031a; }
+.g-title .first .pts { color: #ffd98a; font-size: 14px; }
+.g-title .me .pts { color: #7bf6e8; }
+.g-title .pts .brief { display: none; }
+
+/* On a desk there is room for a better look at them. */
+@media (min-width: 900px) and (min-height: 760px) {
+  .g-title .race { --face: 44px; width: 540px; }
+  .g-title .pts { font-size: 15px; }
+  .g-title .first .pts { font-size: 17px; }
+}
+
+/* Somebody dares him: 1 face, 1 number, 1 button. */
+.game.dared :is(.up > :not(.dare), .fine .play) { display: none; }
+.g-title .who { display: flex; align-items: center; justify-content: center; gap: 14px; font: 800 clamp(20px, 2.2vw, 30px) / 1.1 var(--sans); color: #ffd98a; text-shadow: 0 1px 14px #09031a; }
+.g-title .who .face { flex: none; width: 68px; height: 68px; margin: 0; border: 3px solid #ffd98a; }
+.g-title .dare h2 { font: 500 clamp(46px, 9vw, 124px) / 1 var(--serif); letter-spacing: -0.03em; margin: 10px 0 0; color: #fff; text-align: center; text-shadow: 0 2px 30px rgb(9 3 26 / 0.7); font-variant-numeric: lining-nums; }
+
+.g-title .small { font-size: 15px; line-height: 1.5; color: #b9c4dc; }
+.g-title a { color: #e8eaec; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+/* 44 pixels for the thumb. Nothing moves, because the text around it does not see this. */
+.g-title .small a { margin: 0 -14px; padding: 4px 14px 22px; }
+.g-title .fine { display: block; max-width: 38em; margin: 0 auto 4px; }
+/* The way back to the story is only for somebody who has seen it. */
+.g-title .again { margin-right: 22px; }
+.g-title .small a { white-space: nowrap; }
+.game:not(.seen) .again { display: none; }
+.g-title .thumb { display: none; }
+/* 44 pixels for the thumb, and the line stays as high as it was. */
+.g-title .g-link { margin: -11px -14px; padding: 11px 14px; color: #e8eaec; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.g-title .no3d, .g-title .late, .game.late .play { display: none; }
+.game.late .late { display: block; }
+
+/* The pause of the first page: a corner without words. The one of the end card stands in end.css. */
+.game[data-part="title"] .g-top { top: auto; bottom: max(20px, env(safe-area-inset-bottom)); }
+.game[data-part="title"] .g-tools { margin-left: 0; }
+
+/* The raid has its own tools. */
+.game[data-part="raid"] .g-top { display: none; }
+.game:not([data-part="title"]) .g-title { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* No 3D in this browser, or no JavaScript: the picture stays, the way to the facts too. */
+.game.flat :is(.g-row, .play, .lead, .race) { display: none; }
+.game.flat .no3d { display: block; }
+@media (scripting: none) {
+  .g-title :is(.g-row, .play, .lead, .race) { display: none; }
+  .g-title .no3d { display: block; }
+}
+/* The script has not run, or it did not come: a button that does nothing is worse than none. */
+.game:not(.here) .g-row, .game:not(.here) .play { visibility: hidden; }
+
+@media (max-width: 620px), (max-aspect-ratio: 1/1) {
+  .g-title { padding-top: 74px; }
+  /* 1 row: the base needs the height. The big button gets all the room that is left. */
+  .g-title .g-row { flex-wrap: nowrap; gap: 8px; width: min(420px, calc(100vw - 32px)); }
+  .g-title .g-btn { min-height: 58px; padding: 0 16px !important; font-size: 17px !important; }
+  .g-title .g-btn.main { flex: 1; min-width: 0; font-size: 20px !important; text-wrap: balance; }
+  /* 1 line on almost every phone: a second one would push the button away from under the finger. */
+  .g-title .lead { font-size: clamp(14px, 4vw, 15px); padding: 4px 10px; }
+  .g-title .big { display: none; }
+  .g-title .thumb { display: inline; }
+  .g-title .who { flex-direction: column; gap: 10px; }
+  .g-title .who .face { width: 84px; height: 84px; }
+  /* 2 links, 2 lines. */
+  .g-title .again { display: block; margin: 0 0 2px; }
+  .game:not(.seen) .again { display: none; }
+  .g-title .kick { margin-bottom: 14px; }
+  /* Here the words fill the bottom. The sky under the header is free. */
+  .game[data-part="title"] .g-top { top: 56px; bottom: auto; padding-top: 0; }
+  .game[data-part="title"] .g-tools { margin-left: auto; }
+}
+@media (max-height: 560px) {
+  .g-title { padding-top: 48px; }
+  .g-title h1 { font-size: 34px; }
+}
+/* A phone on its side: the base needs the room. 2 buttons stand in 1 row, and the small words go. */
+@media (max-height: 560px) and (min-aspect-ratio: 1/1) {
+  .g-title .kick, .g-title .why, .g-title .fine, .g-title .race { display: none; }
+  .g-title .who { flex-direction: row; }
+  .g-title .who .face { width: 40px; height: 40px; }
+  .g-title .dare h2 { font-size: 40px; margin-top: 4px; }
+}
+/* A small phone, upright: here every word has room, a little closer together. */
+@media (max-height: 560px) and (max-aspect-ratio: 1/1) {
+  .g-title { padding-top: 60px; }
+  .g-title .kick { margin-bottom: 9px; }
+  .g-title .why { margin-top: 8px; font-size: 15px; line-height: 1.3; }
+}
+/* A short phone: the haus needs the height more than this sentence. */
+@media (max-height: 720px) and (max-aspect-ratio: 1/1) {
+  .g-title .fine .play { display: none; }
+}
+/* 5 numbers in 1 row: 341.8k instead of 341,826. */
+@media (max-width: 420px) {
+  .g-title .race .pts { font-size: 14px; }
+  .g-title .race .first .pts { font-size: 15px; }
+  .g-title .pts .long { display: none; }
+  .g-title .pts .brief { display: inline; }
+}
+@media (max-width: 380px) {
+  .g-title .race { --face: 32px; }
+}
+/* A very narrow phone, or one with large letters. */
+@media (max-width: 340px) {
+  .g-title h1 { font-size: 35px; }
+  body.over .site-header { font-size: 12.75px; }
+  body.over .site-header a { white-space: nowrap; }
+  .g-title .small { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-title { transition: none; }
+  .g-title .run .face { animation: none; }
+  .g-title .g-btn[aria-busy="true"]::after { width: 100%; animation: none; }
+}
+
+/* ---------------------------------------------------------------- the story */
+/* "Tap them!" stands on the button itself, so it has to be read from there. */
+.game[data-part="trial"] .g-act small { font-size: 16px; }
+/* A small arrow at the end of a line: a tap goes on. trial.ts sets the class only while that is so. */
+.game.goes .g-say.on p::after { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 2px 2px 11px; border: solid var(--teal); border-width: 0 3px 3px 0; rotate: -45deg; animation: g-goes 0.7s ease-in-out infinite alternate; }
+@keyframes g-goes { from { translate: 0 0; } to { translate: 5px 0; } }
+
+/* The page around the game. */
+html.in-game { overflow: hidden; }
+html.in-game .site-header { opacity: 0; visibility: hidden; }
+/* Safari on a phone shows what stands under the game behind its floating bar, and the Tab key would walk into it. */
+html.in-game :is(#facts, .site-footer) { visibility: hidden; }
+/* The last card makes its side of the picture dark. The link in the header stands above that. */
+body.over:has(.game[data-part="end"]) .site-header { z-index: 7; }
+/* On a phone it stands in front of the sun. */
+body.over:has(.game[data-part="end"]) .site-header a { color: #fff; text-shadow: 0 0 6px rgb(9 3 26 / 0.9), 0 0 14px rgb(9 3 26 / 0.9); }
+/* The keyboard goes on from the facts. They are no button, so they show no ring. */
+#facts:focus { outline: none; }

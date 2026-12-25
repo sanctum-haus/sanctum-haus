@@ -1,0 +1,297 @@
+/* The end card. A phone: 1 column, and the 2 buttons always lie under the thumb.
+   A wide screen: 2 dark slabs with the haus between them, and the real Sanctum below the haus.
+   gold = points, teal = yours, pink = theirs, like in the game. */
+
+.e-veil {
+  --mine: #34d9c7;
+  --gold: #ffd36e;
+  --soft: #b4bedb;
+  --line: rgb(180 190 230 / 0.16);
+  --slab: rgb(12 5 32 / 0.93);
+  --accent: var(--mine);
+  position: absolute;
+  inset: 0;
+  max-height: 100svh;
+  z-index: 8;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  color: #fff;
+  font: 500 15px/1.4 var(--sans);
+  text-align: left;
+  background: linear-gradient(180deg, rgb(12 5 32 / 0.66), var(--slab) 46%);
+  animation: e-in 0.3s;
+}
+.e-veil.lost { --accent: #ff6b76; }
+.e-veil.dawn { --accent: var(--gold); }
+@keyframes e-in { from { opacity: 0; } }
+.e-veil :is(h2, h3, p, ul, ol) { margin: 0; padding: 0; list-style: none; }
+.e-veil [hidden] { display: none; }
+.e-ink { position: absolute; width: 0; height: 0; }
+/* For ears only. */
+.e-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.e-scroll { position: relative; grid-row: 1; width: min(600px, 100%); overflow-y: auto; overscroll-behavior: contain; padding: max(16px, env(safe-area-inset-top)) 20px 38px; scrollbar-width: none; }
+.e-bar { grid-row: 2; width: min(600px, 100%); padding: 12px 20px max(16px, env(safe-area-inset-bottom)); box-shadow: 0 -22px 22px -6px rgb(12 5 32 / 0.95); position: relative; z-index: 1; }
+
+.game .e-x { position: absolute; right: 10px; top: max(10px, env(safe-area-inset-top)); width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgb(12 5 32 / 0.72); color: #d5dcf0; z-index: 2; }
+/* The pause of the page comes in front of the card, beside the cross. */
+.game[data-part="end"] .g-top { top: max(10px, env(safe-area-inset-top)); bottom: auto; left: auto; right: 60px; padding: 0; z-index: 9; }
+/* On a phone the text goes away below them, and never beside them. */
+.e-veil::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(max(10px, env(safe-area-inset-top)) + 66px); z-index: 1; background: linear-gradient(rgb(20 11 44 / 0.97) 72%, transparent); opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+.e-veil.down::after { opacity: 1; }
+.game[data-part="end"] :is(.g-tools button, .e-x) { background: rgb(20 11 44 / 0.94); }
+.game .e-x:hover { background: rgb(60 48 100 / 0.9); }
+.e-x svg { width: 20px; height: 20px; }
+
+/* ---------------------------------------------------------------- you */
+.e-title { font: 500 clamp(29px, 3vw, 42px) / 1.06 var(--serif); letter-spacing: -0.015em; text-wrap: balance; }
+.e-title span { display: inline-block; }
+/* The pause and the cross stand beside the first line. */
+.e-title span:first-child { padding-right: 90px; }
+/* A phone on its side: the title is 1 line, and it ends long before the pause. */
+@media (min-width: 620px) and (max-height: 480px) {
+  .e-title span:first-child { padding-right: 0; }
+}
+.e-title:focus { outline: none; }
+.game .e-title:focus-visible { box-shadow: none; }
+.e-text { margin-top: 6px !important; color: var(--soft); text-wrap: pretty; }
+.e-top { position: relative; margin-top: 16px; }
+.e-score small { display: block; font: 700 12px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); }
+.e-digits { display: block; margin-top: 4px; font: 900 clamp(66px, 5.6vw, 88px) / 0.98 var(--sans); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; color: var(--gold); text-shadow: 0 4px 0 rgb(0 0 0 / 0.45), 0 0 46px rgb(255 190 80 / 0.35); white-space: nowrap; }
+.e-digits.long { font-size: clamp(60px, 5vw, 76px); }
+/* A rubber stamp. It falls when the number stands. */
+.e-stamp { width: max-content; margin: -4px 0 0 auto !important; color: var(--accent); transform: rotate(-6deg); opacity: 0; }
+.e-stamp span { display: block; padding: 7px 15px 8px; border: 4px solid; border-radius: 8px; box-shadow: inset 0 0 0 3px var(--slab), inset 0 0 0 4.500px currentColor; font: 900 27px/1 var(--sans); letter-spacing: 0.06em; }
+.e-veil.set .e-stamp { opacity: 1; animation: e-stamp 0.34s cubic-bezier(0.3, 0, 0.6, 1); }
+@keyframes e-stamp { 0% { transform: rotate(5deg) scale(2.7); opacity: 0; } 62% { transform: rotate(-7deg) scale(0.94); opacity: 1; } 100% { transform: rotate(-6deg); } }
+.e-veil.set .e-top { animation: e-thud 0.3s 0.2s; }
+@keyframes e-thud { 20% { transform: translate(-3px, 4px); } 55% { transform: translate(2px, -2px); } }
+
+/* What GO HOME had offered. */
+.e-missed { margin-top: 12px !important; font: 700 16px/1.3 var(--sans); color: var(--gold); text-wrap: balance; }
+
+/* The raid as 1 row: full = nothing was stolen, empty = something was, a cross = they got it all, gold = a sunrise. */
+.e-night { display: flex; align-items: center; gap: 4px; height: 20px; margin-top: 14px; }
+.e-night i { position: relative; flex: 0 1 18px; height: 18px; border-radius: 4px; }
+.e-night .o { background: var(--mine); }
+.e-night .s { box-shadow: inset 0 0 0 2px rgb(52 217 199 / 0.6); }
+.e-night .x::before, .e-night .x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 4px; margin: -2px 0 0 -10px; border-radius: 2px; background: #ff6b76; transform: rotate(45deg); }
+.e-night .x::after { transform: rotate(-45deg); }
+.e-night .sun { flex: 0 0 5px; height: 26px; margin: 0 3px; border-radius: 3px; background: var(--gold); box-shadow: 0 0 12px rgb(255 190 80 / 0.7); }
+.e-veil:not(.set) .e-night i { opacity: 0; }
+.e-veil.set .e-night i { animation: e-pop 0.2s backwards; }
+.e-pig { margin-top: 8px !important; font-size: 14px; color: var(--soft); }
+
+/* The street from you to the next one. */
+.e-chase { margin-top: 12px; }
+.e-street { position: relative; height: 48px; margin: 0 24px; }
+.e-street::before, .e-street i { content: ""; position: absolute; left: -24px; right: -24px; top: 17px; height: 14px; border-radius: 7px; }
+.e-street::before { background: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.3) 0 12px, transparent 12px 24px) 12px 6px / auto 2px repeat-x, rgb(180 190 230 / 0.17); }
+.e-street i { right: auto; width: calc(24px + 100% * var(--k, 0)); background: linear-gradient(90deg, rgb(52 217 199 / 0.15), var(--mine)); }
+.e-face { display: block; flex: none; width: 36px; height: 36px; border-radius: 27%; overflow: hidden; }
+.e-street .e-face { position: absolute; top: 0; left: calc(100% * var(--at, var(--k, 0))); width: 48px; height: 48px; margin-left: -24px; box-shadow: 0 0 0 3px #0c0520, 0 4px 14px rgb(0 0 0 / 0.5); }
+.e-street .e-you { left: calc(100% * var(--k, 0)); box-shadow: 0 0 0 3px var(--mine), 0 4px 18px rgb(52 217 199 / 0.5); }
+.e-chase p { text-wrap: balance; margin-top: 10px; font: 750 19px/1.25 var(--sans); }
+.e-chase p b { font-weight: 850; color: var(--gold); white-space: nowrap; }
+.e-chase.won p b { color: var(--mine); }
+.e-chase.lead p { color: var(--gold); font-size: 24px; font-weight: 850; letter-spacing: -0.01em; }
+.e-facts { margin-top: 8px !important; display: grid; gap: 3px; color: var(--soft); font-size: 15px; }
+.e-facts li { color: var(--soft); text-wrap: pretty; }
+.e-facts b { color: #fff; }
+.e-facts .new { color: var(--gold); font-weight: 700; }
+.e-feats { margin-top: 16px !important; display: flex; flex-wrap: wrap; gap: 8px 7px; }
+.e-feats li { display: flex; align-items: center; gap: 7px; padding: 4px 11px 4px 4px; border-radius: 99px; background: rgb(255 211 110 / 0.12); color: #ffe7b0; font: 650 13px/1.1 var(--sans); }
+.e-medal { width: 28px; height: 28px; padding: 5px; border-radius: 50%; color: #4a2c02; background: radial-gradient(circle at 35% 28%, #fff0bf, #ffd36e 45%, #cf8d1f); box-shadow: inset 0 0 0 1.500px rgb(255 255 255 / 0.4); overflow: visible; }
+.e-tomorrow { margin-top: 14px !important; display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 14px; color: var(--soft); }
+.e-tomorrow b { color: #fff; font-weight: 750; }
+.e-veil:not(.set) :is(.e-missed, .e-facts, .e-feats, .e-tomorrow, .e-pig, .e-chase p) { opacity: 0; }
+.e-veil.set :is(.e-missed, .e-facts, .e-tomorrow, .e-pig, .e-chase p) { animation: e-rise 0.35s 0.25s backwards; }
+.e-veil.set .e-feats li { animation: e-pop 0.32s calc(0.4s + 0.08s * var(--i, 1)) backwards cubic-bezier(0.2, 1.4, 0.4, 1); }
+.e-feats li:nth-child(2) { --i: 2; }
+.e-feats li:nth-child(3) { --i: 3; }
+.e-feats li:nth-child(4) { --i: 4; }
+.e-feats li:nth-child(n + 5) { --i: 5; }
+@keyframes e-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes e-pop { from { opacity: 0; transform: scale(0.5); } }
+
+/* ---------------------------------------------------------------- the 2 buttons */
+.e-acts { display: flex; gap: 10px; }
+.game .e-veil :is(.e-go, .e-dare) { min-height: 62px; border-radius: 16px; font: 800 18px/1.1 var(--sans); white-space: nowrap; padding: 0 12px 2px; transition: transform 0.07s, box-shadow 0.07s, filter 0.12s; }
+.game .e-veil .e-go { flex: 1.35; font-size: 25px; color: #04211f; background: linear-gradient(#58efde, #19a99b); box-shadow: 0 6px 0 #0a5b53, 0 14px 34px rgb(0 0 0 / 0.45), inset 0 2px 0 rgb(255 255 255 / 0.4); }
+.game .e-veil .e-dare { flex: 1; color: #fff; background: rgb(74 62 122 / 0.92); box-shadow: 0 6px 0 #1f1740, inset 0 2px 0 rgb(255 255 255 / 0.16); }
+/* The raid of an old day: the one of tonight comes first, over the full width. */
+.e-acts.three { flex-wrap: wrap; }
+.game .e-veil .e-acts.three .e-go { flex: 1 0 100%; }
+.game .e-veil .e-once { flex: 1; min-height: 52px; border-radius: 14px; font: 800 17px/1 var(--sans); color: #fff; background: rgb(74 62 122 / 0.92); box-shadow: 0 5px 0 #1f1740; }
+.game .e-veil .three .e-dare { min-height: 52px; }
+/* He has beaten the one who dared him. Now it is his turn. */
+.game .e-veil .e-dare.hot { color: #3b2400; background: linear-gradient(#ffe08f, #e9a92f); box-shadow: 0 6px 0 #8a5a0c, inset 0 2px 0 rgb(255 255 255 / 0.5); }
+.game .e-veil :is(.e-go, .e-dare, .e-once):hover { filter: brightness(1.1); }
+.game .e-veil :is(.e-go, .e-dare, .e-once):active { transform: translateY(5px); box-shadow: 0 1px 0 rgb(0 0 0 / 0.4), inset 0 2px 0 rgb(255 255 255 / 0.2); }
+.e-told { text-align: center; font: 650 15px/1.3 var(--sans); color: var(--mine); }
+.e-told:not(:empty) { padding: 0 0 12px; animation: e-rise 0.25s; }
+.game .e-link { display: block; width: 100%; margin-top: 8px; padding: 11px 12px; border: 0; border-radius: 10px; background: #05070c; color: var(--mine); font: 500 13px/1.3 var(--mono); user-select: text; -webkit-user-select: text; box-shadow: inset 0 0 0 1px #2d374d; }
+
+/* ---------------------------------------------------------------- everybody */
+.e-side { margin-top: 26px; display: flex; flex-direction: column; }
+/* Not a button for every day. */
+.e-gone { margin-top: 6px; padding-left: 4px; font-size: 14px; }
+.game .e-off { min-height: 44px; padding: 0 6px; font: 500 14px/1.2 var(--sans); color: var(--soft); text-decoration: underline; text-decoration-color: rgb(180 190 219 / 0.45); text-underline-offset: 4px; }
+.game .e-off:hover { color: #fff; }
+.e-gone p:not(:empty) { padding: 4px 6px; color: var(--soft); }
+.e-tabs { display: flex; gap: 18px; border-bottom: 1px solid var(--line); }
+.game .e-tabs button { min-height: 44px; font: 700 16px/1 var(--sans); color: var(--soft); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.game .e-tabs button[aria-pressed="true"] { color: #fff; border-color: var(--mine); }
+.game .e-tabs button:hover { color: #fff; }
+.e-note { padding-top: 10px !important; font-size: 14px; color: var(--soft); }
+.e-rows { padding-top: 8px !important; }
+.e-rows li { display: grid; grid-template-columns: 30px 36px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 46px; padding: 4px 10px 4px 4px; border-radius: 12px; }
+.e-rows.plain li { grid-template-columns: 36px minmax(0, 1fr) auto; padding-left: 10px; }
+.e-rows.plain .e-n { display: none; }
+.e-n { text-align: right; font: 700 14px/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--soft); }
+.e-rows li:first-child .e-n { color: var(--gold); }
+.e-name { font: 700 15px/1.15 var(--sans); letter-spacing: 0.01em; }
+.e-name small { display: block; margin-top: 2px; font: 500 12.500px/1.15 var(--sans); letter-spacing: 0; color: var(--soft); }
+.e-points { font: 750 16px/1 var(--sans); font-variant-numeric: tabular-nums; }
+.e-rows .bot :is(.e-name, .e-points) { color: #a9b4d0; font-weight: 600; }
+/* The friend who has dared him. */
+.e-rows .friend .e-name { color: var(--gold); }
+.e-rows .gap { margin-top: 15px; position: relative; }
+.e-rows .gap::before { content: ""; position: absolute; left: 52px; top: -10px; width: 26px; height: 5px; background: radial-gradient(circle, #7d88a8 2px, transparent 2.500px) 0 0 / 9px 5px; }
+.e-rows .me { min-height: 54px; margin: 3px 0; background: rgb(52 217 199 / 0.13); box-shadow: inset 0 0 0 2px var(--mine); }
+.e-rows .me:not(.sent) { box-shadow: none; outline: 2px dashed rgb(52 217 199 / 0.65); outline-offset: -2px; }
+.e-rows .me :is(.e-points, .e-n) { color: var(--mine); }
+.e-rows .me .e-points { font-size: 19px; font-weight: 850; }
+
+.e-sign { margin: 0 0 18px; padding: 14px 12px; border-radius: 16px; background: rgb(255 255 255 / 0.06); }
+.e-sign h3 { font: 700 12px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+.e-who { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.e-who .e-face { width: 54px; height: 54px; }
+.e-who b { display: block; font: 850 20px/1.1 var(--sans); }
+.e-who h3 { margin-bottom: 6px; }
+.game .e-sign button { min-height: 48px; padding: 0 11px; white-space: nowrap; border-radius: 12px; font: 700 15px/1.1 var(--sans); }
+.game .e-sign .e-put { flex: 1 1 auto; color: #06201f; background: var(--mine); }
+.game .e-sign .e-put:hover { background: #6cf0e1; }
+.game .e-sign .e-roll { flex: 1 1 auto; background: rgb(255 255 255 / 0.1); }
+.game .e-sign .e-roll:hover { background: rgb(255 255 255 / 0.18); }
+.e-privacy { margin-top: 4px; font-size: 13.500px; line-height: 1.35; color: var(--soft); }
+.e-privacy summary { padding: 8px 0; min-height: 44px; list-style: none; cursor: pointer; text-wrap: pretty; }
+.e-privacy summary::-webkit-details-marker { display: none; }
+.e-privacy u { white-space: nowrap; color: #e6ebf8; text-decoration-color: rgb(180 190 219 / 0.5); text-underline-offset: 3px; }
+.e-privacy u::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 2px 2px 7px; border: solid; border-width: 0 1.500px 1.500px 0; rotate: 45deg; }
+.e-privacy[open] u::after { rotate: 225deg; margin-bottom: -1px; }
+.e-privacy p { padding: 0 0 7px 11px; color: #ccd4e8; position: relative; }
+.e-privacy p::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: var(--mine); }
+.e-wait span { display: block; height: 8px; margin-top: 10px; border-radius: 4px; background: rgb(255 255 255 / 0.14); overflow: hidden; }
+.e-wait i { display: block; height: 100%; border-radius: 4px; background: var(--mine); transform-origin: left; transform: scaleX(var(--k, 0)); transition: transform 0.25s; }
+.e-said { font: 700 16px/1.3 var(--sans); }
+.e-said.done { color: var(--mine); }
+.e-said:is(.bad, .taken, .many) { margin-top: 10px !important; }
+.e-said.bad { color: #ff9aa2; }
+.e-said:is(.taken, .many) { color: var(--gold); }
+.e-said.early { font-weight: 600; font-size: 15px; }
+
+/* ---------------------------------------------------------------- the real one: no stamp, no gold */
+.e-real { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.e-real h3 { font: 500 25px/1.15 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+.e-real p { margin-top: 7px; color: #d6dcef; text-wrap: pretty; }
+.e-real .e-needs { font-size: 13.500px; color: var(--soft); }
+.e-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 13px; }
+.game .e-links :is(a, button) { min-height: 46px; display: inline-flex; align-items: center; border-radius: 12px; font: 650 15px/1.1 var(--sans); color: #fff; }
+.game .e-links .e-install { padding: 0 18px; background: #fff; color: #120a2a; text-decoration: none; }
+.game .e-links .e-install:hover { background: #d9fbf6; }
+.game .e-links button { text-decoration: underline; text-decoration-color: rgb(255 255 255 / 0.4); text-underline-offset: 4px; }
+.game .e-links button:hover { text-decoration-color: #fff; }
+.game .e-links button[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- 1 column: you, your name, and then the others */
+/* The board is long, and tomorrow is far. "Put me on the board" must not stand behind them. */
+@media not all and (min-width: 1180px) and (min-height: 560px) {
+  .e-scroll { display: flex; flex-direction: column; }
+  .e-main, .e-side { display: contents; }
+  .e-scroll > *, .e-main > *, .e-side > * { flex: none; }
+  .e-sign { order: 1; margin: 18px 0 0; }
+  .e-tomorrow { order: 2; }
+  .e-tabs { order: 3; margin-top: 22px; }
+  .e-note, .e-rows, .e-gone { order: 3; }
+  .e-real { order: 4; }
+}
+/* The second sentence of the title begins below the pause, and not behind it. */
+@media (max-width: 720px) {
+  .e-title span + span { margin-top: 8px; }
+}
+/* There is room for the stamp beside the score. */
+@media (min-width: 560px) and (max-width: 1179px) {
+  .e-stamp { margin-top: -52px !important; }
+}
+/* ---------------------------------------------------------------- small phones, and phones on their side */
+@media (max-width: 359px) {
+  .e-digits { font-size: 56px; }
+  .e-scroll, .e-bar { padding-left: 14px; padding-right: 14px; }
+}
+@media (max-height: 480px) {
+  .game .e-veil :is(.e-go, .e-dare) { min-height: 48px; }
+  .e-bar { padding-top: 8px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  /* The stamp falls beside the score, so that the next rival is on the first screen. */
+  .e-top { margin-top: 10px; }
+  .e-digits, .e-digits.long { font-size: 56px; }
+  .e-stamp { margin-top: -50px !important; }
+  .e-stamp span { font-size: 22px; }
+  .e-night { margin-top: 20px; }
+  .game .e-veil .e-acts.three .e-go { flex: 2; }
+  .game .e-veil .e-acts.three :is(.e-once, .e-dare) { min-height: 48px; }
+}
+
+/* ---------------------------------------------------------------- wide: 2 slabs, and the haus in the middle */
+@media (min-width: 1180px) and (min-height: 560px) {
+  .e-veil { --left: clamp(390px, 31vw, 480px); --right: clamp(370px, 28vw, 430px); grid-template: minmax(0, 1fr) minmax(0, auto) auto minmax(0, 1fr) / var(--left) minmax(0, 1fr) var(--right); justify-items: stretch; background: linear-gradient(90deg, var(--slab) calc(var(--left) - 30px), transparent calc(var(--left) + 50px), transparent calc(100% - var(--right) - 50px), var(--slab) calc(100% - var(--right) + 30px)); }
+  /* Its 3 parts lie in the grid now. */
+  .e-scroll { display: contents; }
+  /* You and the buttons lie in the middle, 1 behind the other. */
+  .e-main { grid-area: 2 / 1; overflow-y: auto; scrollbar-width: none; padding: 24px 34px 12px; }
+  .e-bar { grid-area: 3 / 1; width: auto; padding: 18px 34px 24px; box-shadow: none; }
+  .e-side { grid-area: 1 / 3 / 5 / 3; margin: 0; overflow-y: auto; scrollbar-width: none; padding: 26px 26px 26px 20px; }
+  .e-real { grid-area: 1 / 2 / 5 / 2; justify-self: center; align-self: end; margin: 0 26px 30px; padding: 20px 24px; max-width: 520px; border: 0; border-radius: 18px; background: rgb(12 5 32 / 0.86); }
+  /* "You still own everything." has to fit into 1 line. */
+  .e-title { font-size: clamp(31px, 2.35vw, 40px); }
+  .e-title span:first-child { padding-right: 0; }
+  .e-tabs { margin-right: 90px; }
+  .e-side { display: block; }
+  .e-sign { margin: 14px 0 0; }
+  .e-top { margin-top: 24px; }
+  .e-chase { margin-top: 22px; }
+  .e-chase p { font-size: 21px; }
+  .e-facts { margin-top: 10px !important; font-size: 16px; gap: 5px; }
+  .e-feats { margin-top: 22px !important; }
+}
+@media (min-width: 1180px) and (min-height: 560px) and (max-height: 800px) {
+  .e-main { padding-top: 14px; }
+  .e-bar { padding: 12px 34px 20px; }
+  .e-missed { margin-top: 5px !important; }
+  /* Many medals, or 1 more line: only the pictures. The names are still there for a screen reader. */
+  :is(.e-feats.many, .e-missed:not([hidden]) ~ .e-feats) li { padding: 3px; }
+  :is(.e-feats.many, .e-missed:not([hidden]) ~ .e-feats) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .e-top { margin-top: 14px; }
+  .e-digits { font-size: 72px; }
+  .e-digits.long { font-size: 64px; }
+  .game .e-veil .e-go { flex: 1; }
+  .e-chase, .e-feats { margin-top: 14px !important; }
+  .e-night { margin-top: 10px; }
+  .e-pig { margin-top: 5px !important; }
+  .e-tomorrow { margin-top: 10px !important; }
+  .e-side { padding-top: 14px; }
+  .e-rows li { min-height: 41px; }
+  .e-rows .me { min-height: 48px; }
+  .e-face { width: 32px; height: 32px; }
+  .e-real { margin-bottom: 20px; padding: 14px 20px; }
+  .e-real h3 { font-size: 22px; }
+}
+/* Nothing moves, nothing falls: it stands there at once. */
+.e-veil.calm :is(.e-stamp, .e-missed, .e-facts, .e-feats, .e-tomorrow, .e-pig, .e-chase p, .e-night i) { opacity: 1; animation: none; }
+.e-veil.calm :is(.e-top, .e-feats li) { animation: none; }
+.calm.e-veil { animation: none; }
+
+@media (forced-colors: active) {
+  .e-rows .me { outline: 3px solid Highlight; }
+  .e-street i, .e-night :is(.o, .sun) { background: Highlight; forced-color-adjust: none; }
+}

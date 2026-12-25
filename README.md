@@ -14,6 +14,7 @@ You need Node.js 24 and [pnpm](https://pnpm.io) 10.
 pnpm install
 pnpm dev        # http://localhost:4321
 pnpm build      # writes the finished site to dist/
+pnpm check && pnpm test   # the types and the rules of the game
 ```
 
 ## Where things are
@@ -21,16 +22,24 @@ pnpm build      # writes the finished site to dist/
 | Path | What it is |
 |---|---|
 | `src/pages/` | 1 file for each page |
+| `src/game/` | The game on the home page. Its own [README](src/game/README.md) says how it is made |
 | `src/layouts/`, `src/components/` | The frame, and the parts that pages share |
 | `src/styles/` | Colors, fonts, and spacing |
+| `functions/`, `db/` | The board of the game: 1 function at Cloudflare, and the form of its database |
 | `public/` | Files that the site serves as they are |
 
-The site is made with [Astro](https://astro.build). It has no trackers and no cookies, and it asks no other server for fonts or scripts.
+The site is made with [Astro](https://astro.build). It has no trackers and no cookies, and it asks no other server for fonts or scripts. Only the game keeps something: your name of the day, your best runs, and your settings stay in your browser. A score goes to the board only when you press the button.
 
 ## How a change goes live
 
-1. A pull request builds the whole site.
-2. After the merge, GitHub Actions publishes `main` on Cloudflare Pages.
+1. A pull request checks the types, runs the tests of the game, and builds the whole site.
+2. After the merge, GitHub Actions publishes `main` on Cloudflare Pages, together with the function in `functions/`.
+
+`wrangler.toml` names the database of the board. A new database needs its form 1 time, before the first visitor:
+
+```sh
+npx wrangler d1 execute sanctum-haus-board --remote --file db/board.sql
+```
 
 ## Help
 
