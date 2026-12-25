@@ -19,4 +19,7 @@ Do you want more than that? Write to founders@sanctum.haus.
 
 ## Work of others
 
-The fonts come from [Fontsource](https://fontsource.org) under the SIL Open Font License.
+- The game is drawn with [Three.js](https://threejs.org) under the MIT License.
+- The font comes from [Fontsource](https://fontsource.org) under the SIL Open Font License.
+
+Both license texts are in [public/licenses.txt](public/licenses.txt), and the site serves them at https://sanctum.haus/licenses.txt.

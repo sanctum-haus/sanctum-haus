@@ -7,7 +7,7 @@
     --bg-elev: #130a2e;
     --fg: rgba(250, 250, 255, 0.92);
     --fg-muted: rgba(250, 250, 255, 0.55);
-    --accent: #e22a3a;
+    --accent: #ec4050;
     --warm: #ff8a2a;
     --rule: rgba(255, 255, 255, 0.08);
     --purple: #4a32ff;
@@ -27,9 +27,12 @@
 
 html {
     color-scheme: dark;
-    font-size: 17px;
+    font-size: 106.25%; /* 17 px, or more for somebody who wants larger letters */
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
+    /* Safari makes some words bigger when the phone lies on its side. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -37,7 +40,7 @@ body {
     background: var(--bg);
     color: var(--fg);
     font-family: var(--font-body);
-    text-align: justify;
+    text-align: left;
 }
 
 a {
@@ -93,6 +96,11 @@ p {
     margin: 0 0 1rem;
 }
 
+/* A long address breaks, so that the page never gets wider than the window. */
+main :is(a, code) {
+    overflow-wrap: anywhere;
+}
+
 .lede {
     font-family: var(--font-display);
     font-size: 1.35rem;
@@ -120,6 +128,20 @@ hr {
     margin-bottom: 0.75rem;
 }
 
+/* The home page: the header lies over the game. */
+body.over .site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    max-width: none;
+    z-index: 6;
+    transition: opacity 0.3s;
+    /* Pixels, as all words of the game: with large letters it must not grow over the title. */
+    font-size: 14.45px;
+    padding: 25.5px 21px 0;
+}
+
 /* Header / footer */
 .site-header {
     max-width: 720px;
@@ -131,6 +153,12 @@ hr {
     font-family: var(--font-mono);
     font-size: 0.85rem;
     letter-spacing: 0.06em;
+}
+
+/* 44 pixels for the thumb. */
+.site-header a {
+    margin: -11px 0;
+    padding: 11px 0;
 }
 
 .site-header .brand {

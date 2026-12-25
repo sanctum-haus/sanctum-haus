@@ -1,0 +1,208 @@
+---
+// The game of the home page. Its first page is plain HTML: it works without JavaScript and without 3D.
+import "../game/hud.css";
+import "../game/title.css";
+import "../game/raid/raid.css";
+import "../game/raid/end.css";
+import wide from "../assets/game/still-wide.webp";
+import tall from "../assets/game/still-tall.webp";
+---
+
+<section class="game" data-part="title" aria-label="A game: build your base, and hold it till sunrise" tabindex="-1">
+    <picture class="g-still">
+        <source media="(max-width: 620px), (max-aspect-ratio: 1/1)" srcset={tall.src} />
+        <img
+            src={wide.src}
+            width={wide.width}
+            height={wide.height}
+            fetchpriority="high"
+            alt="A small haus in the snow at night, under northern lights. Hooded figures with golden crowns guard it. A smiling cloud comes down on 3 red and white cables, with price tags on strings."
+        />
+    </picture>
+    <canvas class="world" aria-hidden="true"></canvas>
+    <div class="g-title">
+        <div class="up">
+            <p class="kick">
+                <span class="big">Public beta · free</span><span class="thumb">A free game. 5 minutes.</span>
+            </p>
+            <h1>Build your base. Hold it till sunrise.</h1>
+            <p class="why">
+                Thieves want your photos, your diary and your keys. Your finger
+                says NO.
+            </p>
+            {/* Somebody has sent him a link. Then this stands here, and nothing else. trial-race.ts writes it. */}
+            <div class="dare" hidden></div>
+        </div>
+        <div class="low">
+            <div class="g-row">
+                <button type="button" class="g-btn main" data-play="quiet"><span>Play</span></button>
+                <button type="button" class="g-btn" data-play="sound" aria-label="Play with sound">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+                        ><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5-.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"></path></svg
+                    ><span class="big">Play with sound</span><span class="thumb">Sound</span>
+                </button>
+            </div>
+            {/* Who leads tonight, and who runs behind him. trial-race.ts writes it. */}
+            <p class="lead" role="status"></p>
+            <ol class="race" aria-label="The race tonight, the leader last"></ol>
+            <p class="small">
+                <span class="fine"><span class="play">Everybody gets the same raid tonight.</span> Sanctum, the real one, is an AI council on a Mac that you own.</span>
+                <span class="no3d">The game needs a browser with 3D and JavaScript.</span>
+                <span role="status"><span class="late">The game has not arrived. Press a button to load the page again.</span></span>
+                <span class="play again"><button type="button" class="g-link" data-play="story">Watch how it started</button></span>
+                <a href="#facts">Skip the game, tell me the facts</a>
+            </p>
+        </div>
+    </div>
+</section>
+
+<script>
+    import { canPlay, hasSeen, openRun } from "../game/can";
+    import type { Running } from "../game/main";
+    import type { BoardClient } from "../game/raid/parts";
+    import type { Front } from "../game/raid/trial-race";
+
+    const root = document.querySelector<HTMLElement>(".game")!;
+    const page = document.documentElement;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const save = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData === true;
+    const up = root.querySelector<HTMLElement>(".up")!;
+    const low = root.querySelector<HTMLElement>(".low")!;
+    const lead = root.querySelector<HTMLElement>(".lead")!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-play]")];
+    /** The file did not come. That is the network, not the browser. */
+    const LATE = new Error("The game file did not arrive");
+    let coming: Promise<Running> | null = null;
+    let running: Running | null = null;
+    /** The runners of tonight, or the dare. A small file, much smaller than the game. */
+    let front: Promise<Front> | null = null;
+    const face = () => (front ??= import("../game/raid/trial-race").then((m) => m.createFront(root)));
+    /** The dare in the address. The link to the facts changes the address too, but the dare stays. The game empties it when a dare is over. */
+    let beat = "";
+    const link = () => (beat = !location.hash || location.hash.startsWith("#beat=") ? location.hash : beat);
+    /** The race of somebody who gets no game before his click. */
+    let light: BoardClient | null = null;
+    /** Somebody knows the race of tonight now. soon = without the answer of the server. */
+    async function news(soon: boolean): Promise<void> {
+        const f = await face();
+        if (f.dare(link())) return;
+        const board = running?.board ?? light;
+        if (board) f.race(board, hasSeen(), soon);
+    }
+    /** The race needs no 3D and no big file. */
+    async function race(): Promise<void> {
+        const [{ createBoard }, { dayOf }] = await Promise.all([import("../game/raid/board"), import("../game/raid/rng")]);
+        if (running) return;
+        const board = createBoard();
+        // The game empties it when it begins.
+        const left = openRun();
+        if (left) board.keep(left);
+        light = board;
+        const tell = (soon: boolean) => (running ? undefined : news(soon));
+        await board.load(dayOf(new Date()), () => void tell(true));
+        await tell(false);
+    }
+    // Without this script the buttons would do nothing. So nobody sees them before it runs.
+    root.classList.add("here");
+
+    /** The button waits until the level is there. A phone needs a few seconds for that, the first time. */
+    const wait = (b?: HTMLButtonElement) => buttons.forEach((x) => (x === b ? x.setAttribute("aria-busy", "true") : x.removeAttribute("aria-busy")));
+    /** Somebody who has seen the story goes straight into the raid. He can see it again. */
+    const knows = () => root.classList.toggle("seen", hasSeen());
+    function facts(): void {
+        const text = document.getElementById("facts");
+        text?.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+        // The keyboard goes on from there too.
+        text?.setAttribute("tabindex", "-1");
+        text?.focus({ preventScroll: true });
+    }
+    /** The game is a file of its own. It comes when the page stands. */
+    function load(): Promise<Running> {
+        // A browser that is too old cannot read the file. To load it again does not help there.
+        coming ??= import("../game/main").catch((e) => { throw e instanceof SyntaxError ? e : LATE; }).then(({ start }) => {
+            running = start(root, {
+                part(p, back) {
+                    const plays = p !== "title";
+                    const focus = document.activeElement;
+                    page.classList.toggle("in-game", plays);
+                    if (plays) {
+                        wait();
+                        scrollTo({ top: 0, behavior: "instant" });
+                    }
+                    knows();
+                    // The button that had the focus is gone now. The keys still belong to the game.
+                    if (plays && low.contains(focus)) root.focus({ preventScroll: true });
+                    if (back && !plays) buttons[0]!.focus({ preventScroll: true });
+                },
+                facts,
+                news: (text, soon) => void news(soon).catch(() => (lead.textContent = text)),
+                // The base stands between the title and the button.
+                room() {
+                    const r = root.getBoundingClientRect();
+                    return { top: up.getBoundingClientRect().bottom - r.top, bottom: r.bottom - low.getBoundingClientRect().top, left: 0, right: 0 };
+                },
+                lost(plays, text) {
+                    coming = running = null;
+                    wait();
+                    // This canvas never gets its 3D back. With a new one, the next click can try again.
+                    const old = root.querySelector("canvas")!;
+                    old.replaceWith(old.cloneNode());
+                    // Somebody who reads, or who has not begun, stays where he is.
+                    if (!plays) return;
+                    lead.textContent = text;
+                    buttons[0]!.focus({ preventScroll: true });
+                },
+            });
+            Object.assign(window, { __SANCTUM_GAME__: running });
+            return running;
+        });
+        return coming;
+    }
+    /** No game. asked = somebody has pressed a button and waits for it. */
+    function flat(e?: unknown, asked = true): void {
+        coming = null;
+        wait();
+        if (e !== LATE) root.classList.add("flat");
+        else if (asked) root.classList.add("late");
+    }
+    function begin(r: Running, how: string): void {
+        if (how === "story") r.go("trial");
+        else r.play(how === "sound");
+    }
+
+    if (!canPlay()) flat();
+    else {
+        knows();
+        // Who dares him? He knows it before the game is here.
+        const dared = () => void (link() && face().then((f) => f.dare(link())).catch(() => {}));
+        dared();
+        addEventListener("hashchange", dared);
+        for (const b of buttons)
+            b.addEventListener("click", () => {
+                // A browser asks for a file that did not come only 1 time per page.
+                if (root.classList.contains("late")) return location.reload();
+                const how = b.dataset.play!;
+                wait(b);
+                // Safari allows sound only inside the click itself. So there is no detour when the game is here.
+                if (running) return begin(running, how);
+                const at = scrollY;
+                const slow = setTimeout(() => {
+                    wait();
+                    root.classList.add("late");
+                }, 10_000);
+                load().then((r) => {
+                    root.classList.remove("late");
+                    // Somebody who has gone on to the facts meanwhile stays there.
+                    if (scrollY - at < innerHeight / 3) begin(r, how);
+                    else wait();
+                }).catch(flat).finally(() => clearTimeout(slow));
+            });
+        // The race gets its place now. So nothing moves when it comes.
+        root.classList.add("soon");
+        const soon = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 250));
+        // Somebody who wants less movement or less data gets the game only after a click. The race comes for everybody.
+        const go = () => soon(() => void (calm || save ? race().catch(() => {}) : load().catch((e) => flat(e, false))));
+        if (document.readyState === "complete") go();
+        else addEventListener("load", go, { once: true });
+    }
+</script>

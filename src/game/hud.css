@@ -1,0 +1,135 @@
+/* The game on the page, its tools, and the words and the window on top of the picture. The first page has its own file,
+   title.css. So have the raid and the end card: raid/raid.css and raid/end.css. */
+
+.game {
+  --night: #09031a;
+  --teal: #34d9c7;
+  --amber: #e2b670;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 480px;
+  overflow: hidden;
+  background: var(--night);
+  color: #e8eaec;
+  font: 500 15px/1.4 var(--sans);
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.game canvas.world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.7s; touch-action: none; }
+.game.live canvas.world { opacity: 1; }
+/* While nobody plays, a finger on the picture scrolls the page. */
+.game:is([data-part="title"], [data-part="end"]) canvas.world { touch-action: pan-y; }
+.game button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; touch-action: manipulation; }
+/* In a raid 2 thumbs on 2 buttons must not zoom the page. Everywhere else a reader may. */
+.game:is([data-part="raid"], [data-part="trial"]), .game:is([data-part="raid"], [data-part="trial"]) button { touch-action: pan-y; }
+.game:focus { outline: none; }
+.game :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+/* Behind these stands the snow. A dark edge makes the ring visible everywhere. */
+.game :is(.g-tools, .g-dock, .g-card) :focus-visible { box-shadow: 0 0 0 8px var(--night); }
+.game [hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- the tools */
+.g-top { position: absolute; left: 0; right: 0; top: 0; display: flex; padding: max(10px, env(safe-area-inset-top)) 12px 0; pointer-events: none; z-index: 7; }
+.g-tools { pointer-events: auto; margin-left: auto; display: flex; gap: 6px; }
+.g-tools button { min-width: 44px; height: 44px; padding: 0 12px; border-radius: 10px; background: rgb(9 3 26 / 0.72); font: 600 13px/1 var(--sans); color: #d5dcf0; display: grid; place-items: center; }
+.g-tools button:hover { background: rgb(40 34 74 / 0.9); }
+.g-tools svg { width: 20px; height: 20px; display: block; }
+
+/* ---------------------------------------------------------------- the line and the button */
+.g-dock { position: absolute; left: 0; right: 0; bottom: max(24px, env(safe-area-inset-bottom)); z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 16px; pointer-events: none; }
+.g-say { display: grid; justify-items: center; max-width: 100%; }
+.g-say p { margin: 0; max-width: 33em; text-align: center; text-wrap: balance; font: 600 clamp(17px, 1.65vw, 23px) / 1.32 var(--sans); padding: 11px 18px 12px; border-radius: 12px; background: rgb(9 3 26 / 0.86); box-shadow: 0 6px 30px rgb(0 0 0 / 0.45); opacity: 0; transform: translateY(10px); transition: opacity 0.18s, transform 0.22s; }
+.g-say.on p { opacity: 1; transform: none; }
+.g-acts { display: flex; justify-content: center; width: 100%; }
+/* The 1 button. Red means that somebody wants something from you. */
+.g-act { pointer-events: auto; position: relative; overflow: hidden; min-width: min(300px, 100%); min-height: 66px; padding: 10px 30px !important; border-radius: 16px; font: 800 clamp(20px, 2vw, 26px)/1.1 var(--sans) !important; letter-spacing: 0.01em; color: #fff !important; box-shadow: 0 6px 0 rgb(0 0 0 / 0.35), 0 14px 44px rgb(0 0 0 / 0.5), inset 0 2px 0 rgb(255 255 255 / 0.35); transition: transform 0.07s, box-shadow 0.07s; }
+.g-act span, .g-act small { display: block; pointer-events: none; }
+.g-act small { font: 600 13px/1.25 var(--sans); opacity: 0.9; margin-top: 4px; }
+.g-act.red { background: linear-gradient(#f2485a, #c9172a) !important; }
+.g-act.teal { background: linear-gradient(#58efde, #19a99b) !important; color: #04211f !important; }
+.g-act.plain { background: linear-gradient(#3a4056, #1f2434) !important; }
+.g-act:hover { filter: brightness(1.08); }
+.g-act:active { transform: translateY(5px); box-shadow: 0 1px 0 rgb(0 0 0 / 0.35), 0 6px 20px rgb(0 0 0 / 0.5), inset 0 2px 0 rgb(255 255 255 / 0.2); }
+/* The line at its lower edge: how long it still waits, or how far you are. --fill goes from 0 to 1. */
+.g-act::before { content: ""; position: absolute; inset: auto 0 0; height: 5px; transform-origin: left; transform: scaleX(var(--fill, 0)); background: rgb(255 255 255 / 0.4); }
+
+/* ---------------------------------------------------------------- words in the picture */
+.g-big { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
+.g-word { text-align: center; animation: g-slam 0.42s cubic-bezier(0.16, 1.3, 0.4, 1); transition: opacity 0.35s, transform 0.35s; padding: 0 12px; }
+.g-word.bye { opacity: 0; transform: scale(1.12); }
+.g-word b { display: block; font: 900 clamp(44px, 10vw, 148px)/0.92 var(--sans); letter-spacing: -0.045em; text-transform: uppercase; text-wrap: balance; -webkit-text-stroke: 0.08em var(--night); paint-order: stroke fill; text-shadow: 0 4px 0 rgb(0 0 0 / 0.5), 0 0 60px var(--glow); }
+.g-word.bad { color: #ff4c5e; --glow: rgb(226 42 58 / 0.7); }
+.g-word.good { color: #7bf6e8; --glow: rgb(52 217 199 / 0.7); }
+@keyframes g-slam { from { transform: scale(2.4) rotate(-4deg); opacity: 0; } }
+
+.g-tags { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.g-tag { position: absolute; left: 0; top: 0; will-change: transform; width: max-content; max-width: 230px; margin-top: -9px; padding: 8px 12px; border-radius: 12px; font: 750 15px/1.2 var(--sans); text-align: center; background: #fff; color: #14162c; box-shadow: 0 6px 22px rgb(0 0 0 / 0.45); }
+.g-tag::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -8px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+.g-tag.shout { font-weight: 900; font-size: 17px; }
+.g-corners { position: absolute; left: 0; top: 0; --c: 15px; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.7)); animation: g-snap 0.18s ease-out; }
+.g-corners.yours { color: #5ff0e0; }
+.g-corners.enemy { color: #ff4c5e; }
+.g-corners i { position: absolute; width: var(--c); height: var(--c); border: 3px solid currentColor; }
+.g-corners i:nth-child(1) { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+.g-corners i:nth-child(2) { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+.g-corners i:nth-child(3) { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+.g-corners i:nth-child(4) { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+@keyframes g-snap { from { scale: 1.35; opacity: 0; } }
+.g-pop { position: absolute; transform: translate(-50%, -50%); font: 800 17px/1 var(--mono); white-space: nowrap; color: #ffd998; text-shadow: 0 2px 6px #000, 0 0 2px #000; animation: g-pop 1.3s cubic-bezier(0.2, 0.7, 0.4, 1) forwards; }
+@keyframes g-pop { 0% { opacity: 0; translate: 0 8px; scale: 0.7; } 14% { opacity: 1; scale: 1.12; } 70% { opacity: 1; } 100% { opacity: 0; translate: 0 -46px; scale: 1; } }
+
+/* ---------------------------------------------------------------- the window */
+/* The tools stay above it, so the first 64 px belong to them.
+   With a zoom of 400 % the window is lower than the game. Then a card scrolls in what one sees. */
+.g-veil { position: absolute; inset: 0; max-height: 100svh; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr); padding: 64px 16px 16px; background: radial-gradient(circle at 50% 50%, rgb(9 3 26 / 0.72), rgb(9 3 26 / 0.9)); animation: g-in 0.28s; overflow: auto; }
+@keyframes g-in { from { opacity: 0; } }
+/* A window is a text too. What stands behind it is not for now. */
+.game:has(> .g-veil) :is(.g-tags, .g-say, .g-big) { visibility: hidden; }
+/* In the middle. If a window is too high, its head stays in the picture. */
+.g-card { margin: auto; width: min(560px, 100%); animation: g-rise 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.12); text-align: center; }
+@keyframes g-rise { from { transform: translateY(26px) scale(0.97); opacity: 0; } }
+.g-card h2 { text-align: inherit; font: 500 clamp(33px, 6vw, 58px) / 1.04 var(--serif); letter-spacing: -0.015em; margin: 0 0 14px; text-wrap: balance; color: #fff; }
+.g-card p { font-size: clamp(16px, 2.2vw, 19px); line-height: 1.5; margin: 0 auto 14px; max-width: 30em; color: #ccd4e8; text-wrap: balance; }
+
+/* ---------------------------------------------------------------- buttons of the window and of the first page */
+.g-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+.g-btn { position: relative; overflow: hidden; min-height: 52px; padding: 0 24px !important; border-radius: 12px; font: 650 17px/1.1 var(--sans) !important; background: rgb(255 255 255 / 0.1) !important; color: #fff !important; }
+.g-btn:hover { background: rgb(255 255 255 / 0.18) !important; }
+.g-btn.main { background: var(--teal) !important; color: #06201f !important; }
+.g-btn.main:hover { background: #6cf0e1 !important; }
+
+/* ---------------------------------------------------------------- upright: the button belongs to the thumb */
+@media (max-width: 620px), (max-aspect-ratio: 1/1) {
+  .g-dock { bottom: max(14px, env(safe-area-inset-bottom)); gap: 9px; padding: 0 10px; }
+  .g-act { flex: 1; min-width: 0; min-height: 60px; font-size: 21px !important; }
+  .g-tag, .g-tag.shout { max-width: 168px; font-size: 14px; }
+}
+@media (max-width: 420px) { .g-tools button { padding: 0 10px; font-size: 12px; } }
+@media (max-height: 480px) { .game { min-height: 320px; } }
+/* A phone on its side: a window may be as high as the picture. */
+@media (min-width: 621px) and (min-aspect-ratio: 1/1) and (max-height: 480px) {
+  .g-act { min-height: 50px; font-size: 19px !important; }
+  .g-veil { padding: 56px 12px 12px; }
+  .g-card h2 { font-size: 28px; margin-bottom: 6px; }
+  .g-card p { font-size: 14.5px; line-height: 1.4; margin-bottom: 6px; }
+  .g-row { margin-top: 10px; }
+  .g-btn { min-height: 44px; }
+}
+/* ---------------------------------------------------------------- the calm version: nothing rises, nothing blinks */
+/* No transition at all, also not a short one: the code reads the last place of a button at once. */
+.calm *, .calm *::before, .calm *::after { animation: none !important; transition: none !important; }
+.calm .g-act { border: 3px solid rgb(255 255 255 / 0.75); }
+.calm .g-pop { animation: g-calm 1.3s forwards !important; }
+@keyframes g-calm { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---------------------------------------------------------------- the colors of the system: no plates and no glow, so everything needs an edge */
+@media (forced-colors: active) {
+  .game button { border: 2px solid ButtonText; }
+}
