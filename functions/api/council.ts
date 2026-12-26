@@ -16,8 +16,14 @@ export const LIMITS = {
   /** The body of a request, and locked words in it, in letters. A question of 1,000 letters needs at most 8,200, an answer 6,000. */
   body: 12_000,
   words: 10_000,
-  /** Seconds that the house may wait for a question in 1 call. 1 look each second: D1 gives a free plan 50 questions per call. */
+  /**
+   * Seconds that the house may wait for a question in 1 call, the most looks that 1 call takes, and the time between 2 of
+   * them. Then the house calls again. On the free plan 1 call has 10 ms of processor time, and each look costs more than half a
+   * millisecond. A call with 20 looks needed 15 ms, and Cloudflare cut some of them: the council was gone for minutes.
+   */
   wait: 20,
+  looks: 6,
+  pace: 2 * SECOND,
   /** The house has not called for so long: it sleeps. It needs up to 90 seconds for 1 seat. */
   awake: 120 * SECOND,
   /** Nobody waits longer than that in the line, and no answer takes longer. */
@@ -317,7 +323,7 @@ async function work({ db, now, sleep }: Tools, b: Body): Promise<object> {
   const flags = got.at(-1)!.results;
   // 1 look for both. A word comes first: somebody has waited for it longer.
   const next = [...(b.words === true ? [SAID] : []), OPEN].map((some, n) => `SELECT * FROM (SELECT ${n} AS rank, id, word FROM questions WHERE ${some} ORDER BY asked LIMIT 1)`).join(" UNION ALL ") + " ORDER BY rank LIMIT 1";
-  for (;;) {
+  for (let looks = 1; ; looks++) {
     const found = (await db.prepare(next).all<{ rank: number; id: string; word: string }>()).results[0];
     if (found) {
       // taken: the first time that it went out, or no question could ever get lost. After the word it is later than held in any
@@ -329,8 +335,8 @@ async function work({ db, now, sleep }: Tools, b: Body): Promise<object> {
       const q = mine.results[0];
       if (q) return q.word ? { question: null, word: { id: q.id, words: q.word }, flags } : { question: { id: q.id, door: q.door, words: q.words }, word: null, flags };
     }
-    if (flags.length || now() >= end) return { question: null, word: null, flags };
-    await sleep(SECOND);
+    if (flags.length || looks >= LIMITS.looks || now() >= end) return { question: null, word: null, flags };
+    await sleep(LIMITS.pace);
   }
 }
 

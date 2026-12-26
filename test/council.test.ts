@@ -26,8 +26,9 @@ const sha = async (s: string): Promise<string> => Buffer.from(await crypto.subtl
 class Site {
   readonly sql = new DatabaseSync(":memory:");
   now = START;
-  /** Questions to the database since the last request, and the texts of all of them. */
+  /** Questions to the database since the last request, the trips that brought them there, and the texts of all of them. */
   asked = 0;
+  trips = 0;
   readonly texts = new Set<string>();
   slept = 0;
   /** What each answer of the database costs, in rows read and rows written. And which call is counted: 0 = this one. */
@@ -50,11 +51,15 @@ class Site {
       }
       return { results };
     },
-    all: () => Promise.resolve(this.make(text, values).run() as { results: never[] }),
+    all: () => {
+      this.trips++;
+      return Promise.resolve(this.make(text, values).run() as { results: never[] });
+    },
   });
   readonly db: Database = {
     prepare: (text) => this.make(text),
     batch: async <T>(list: Statement[]) => {
+      this.trips++;
       this.sql.exec("BEGIN");
       try {
         const got = list.map((s) => ({ ...(s as ReturnType<Site["make"]>).run(), meta: { rows_read: this.cost[0], rows_written: this.cost[1] } }));
@@ -70,7 +75,7 @@ class Site {
     this.sql.exec(read("db/council.sql"));
   }
   async send(auth: string | null, body: unknown, more: RequestInit = {}): Promise<{ status: number; got: Record<string, unknown> & { why?: string } }> {
-    this.asked = 0;
+    this.asked = this.trips = 0;
     const headers = { "content-type": "application/json", ...(auth === null ? {} : { authorization: auth }) };
     const r = await handle(
       new Request("https://haus.test/api/council", { method: "POST", headers, body: typeof body === "string" ? body : JSON.stringify(body), ...more }),
@@ -171,19 +176,24 @@ test("a question goes to the house, 7 answers come back, and the database never 
   for (const secret of ["Wire", "nobody", "refused", "All of them", "Ann", NAMES.ann, keys.ann.door, keys.owner.door, HOUSE]) assert.ok(!all.includes(secret), secret);
 });
 
-test("the house waits for a question, takes it when it comes, and never asks the database more than 50 times", async () => {
+test("the house waits for a question, takes it when it comes, and calls again before 1 call gets too heavy", async () => {
   const s = await site();
-  s.meanwhile = async (second) => {
-    if (second === 3) s.sql.prepare("INSERT INTO questions (id, door, asked, words) VALUES (?, 'x', ?, 'y')").run(number(7), s.now);
+  s.meanwhile = async (pause) => {
+    if (pause === 3) s.sql.prepare("INSERT INTO questions (id, door, asked, words) VALUES (?, 'x', ?, 'y')").run(number(7), s.now);
   };
   const { question } = (await s.do("house", { ...WORK, wait: 20 })) as { question: { id: string } };
   assert.deepEqual([question.id, s.slept], [number(7), 3]);
   await s.do("house", { do: "end", id: number(7) });
   s.meanwhile = () => {};
-  s.slept = 0;
-  assert.deepEqual(await s.do("house", { ...WORK, wait: 20 }), { ok: true, question: null, word: null, flags: [] });
-  assert.equal(s.slept, 20);
-  assert.ok(s.asked <= 50, `${s.asked} questions to the database in 1 call`);
+  // Cloudflare gives 1 call 10 ms, and measured on 2026-12-25 it takes 2 ms and 0.65 ms for each trip to the database: 8 trips
+  // are 7 ms. With 22 it was 15, and some calls came back as a page of Cloudflare and not as an answer.
+  for (const [wait, pauses] of [[20, 5], [LIMITS.wait, LIMITS.looks - 1], [3, 2], [2, 1], [0, 0]] as const) {
+    const from = s.now;
+    s.slept = 0;
+    assert.deepEqual(await s.do("house", { ...WORK, wait }), { ok: true, question: null, word: null, flags: [] });
+    assert.deepEqual([s.slept, s.now - from], [pauses, pauses * 2_000], `wait ${wait}`);
+    assert.ok(s.trips <= 8, `${s.trips} trips to the database in 1 call`);
+  }
 });
 
 test("a call that dies on its way loses nothing: what the house has not finished comes again", async () => {
@@ -414,7 +424,7 @@ test("a guest sees and reports only what belongs to their own questions", async 
   assert.equal(s.slept, 0);
   // Then it waits again, and hears nothing 2 times.
   assert.deepEqual(await reports(first!.n), []);
-  assert.equal(s.slept, 20);
+  assert.equal(s.slept, LIMITS.looks - 1);
 });
 
 test("1 guest who reports everything does not drown the report of another one", async () => {
