@@ -1,7 +1,7 @@
 // The page /council/. It locks what a guest says, puts it into the mailbox, and shows what the 7 seats answer and which levers they pull.
 // This page keeps nothing in the browser: the key stays behind the # of the address, where the invitation has put it.
 import type { Asked, Look, Why } from "../../functions/api/council.ts";
-import { broken, FIXED, isSeat, readAnswer, readAsk, type Answer, type SeatId } from "./law.ts";
+import { broken, FIXED, isSeat, mayAnswer, readAnswer, readAsk, type Answer, type SeatId } from "./law.ts";
 import { keysOf, lock, unlock, type Keys } from "./lock.ts";
 import { by, caller, clock, comesBack, date, make, Watch, whyOf, type Call } from "./mailbox.ts";
 import { Table } from "./table.ts";
@@ -42,7 +42,7 @@ class Try {
   async news(q: Asked): Promise<void> {
     this.q = q;
     for (const { seat, words } of q.answers)
-      if (isSeat(seat) && !this.said.has(seat)) this.said.set(seat, await unlock(keys, `say ${q.id} ${seat}`, words).then(readAnswer).catch(() => NOBODY));
+      if (isSeat(seat) && mayAnswer(this.said.get(seat))) this.said.set(seat, await unlock(keys, `say ${q.id} ${seat}`, words).then(readAnswer).catch(() => NOBODY));
     const last = q.last ? await unlock(keys, `end ${q.id}`, q.last).catch(() => "") : "";
     this.show(q, last);
   }

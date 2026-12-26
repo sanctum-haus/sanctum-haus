@@ -87,6 +87,8 @@ export function toAnswer(v: unknown): Answer {
   };
 }
 export const readAnswer = (json: string): Answer => toAnswer(JSON.parse(json));
+/** Nothing came from this seat yet, or it was silent: then it may still answer. An answer that stands is never exchanged, whatever the mailbox brings. */
+export const mayAnswer = (a: Answer | undefined): boolean => !a || a.stance === "absent";
 
 /** What a guest says, and to which talk it belongs: the seats remember the last things of the same talk. */
 export function readAsk(json: string): { text: string; talk: string } {
