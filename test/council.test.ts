@@ -5,7 +5,7 @@ import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import type { Database, Statement } from "../functions/api/board.ts";
 import { handle, LIMITS, type Desk, type Look, type Times } from "../functions/api/council.ts";
-import { broken, FIXED, LAW, LEVERS, mayAnswer, readAnswer, readAsk, readRow, SEATS, tally, type Answer, type SeatId } from "../src/council/law.ts";
+import { broken, FIXED, LAW, lawOf, LEVERS, mayAnswer, readAnswer, readAsk, readRow, SEATS, tally, type Answer, type SeatId } from "../src/council/law.ts";
 import { isKey, keysOf, lock, print, unlock } from "../src/council/lock.ts";
 import { Table } from "../src/council/table.ts";
 import { keepDesk, outside, readDesk, readInvitation, saidYes, SORRY, WHY_NOT } from "../src/council/words.ts";
@@ -507,6 +507,9 @@ test("the table puts a late answer in the place of the silence, 1 time, and neve
   try {
     const table = new Table(false, async () => ({}));
     const said = new Map<SeatId, Answer>([["cilghal", SILENT], ["jocasta", NO]]);
+    const other = new Table(true);
+    other.show({ taken: 1, held: 2, done: 0, why: "" }, new Map([["quigon", { ...NO, clause: "I §2" }], ["yoda", NO]]), [], "");
+    assert.equal(other.box.textContent!.split("not even the owner.").length - 1, 1, "I §2 is no fixed rule, IV §7 is 1");
     const show = (...words: string[]): number[] => {
       for (let n = 0; n < 3; n++) table.show({ taken: 1, held: 2, done: 0, why: "" }, said, [], "");
       return words.map((w) => table.box.textContent!.split(w).length - 1);
@@ -857,6 +860,11 @@ test("9 fixed rules, the ones of Article IX, and a word for each thing that can 
   assert.deepEqual(Object.keys(FIXED), ["II §2", "II §4", "III §2", "IV §6", "IV §7", "VI §3", "VI §4", "VI §6", "IX §5"]);
   assert.equal(Object.keys(LAW).length, 16);
   for (const s of [...Object.values(LAW), ...Object.values(SORRY), ...Object.values(WHY_NOT), ...SEATS.map((x) => x.lens)]) assert.doesNotMatch(s, /—|–|undefined/, s);
+});
+
+test("the page says that nobody lifts 1 of the 9 fixed rules, and it says that of no other rule", () => {
+  assert.deepEqual(Object.keys(LAW).filter((c) => lawOf(c) !== LAW[c]), Object.keys(FIXED));
+  assert.equal(lawOf("IV §7"), `${FIXED["IV §7"]} Nobody can lift this rule, not even the owner.`);
 });
 
 test("each place that a script fills is on its page", () => {

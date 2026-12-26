@@ -1,6 +1,6 @@
 // 1 try and its 7 answers, on the page of the guest and on the desk of the owner. show() may come as often as it likes.
 // All that comes back is text, and it goes onto the page as text.
-import { broken, LAW, LEVERS, mayAnswer, SEATS, tally, type Answer, type SeatId } from "./law.ts";
+import { broken, lawOf, LEVERS, mayAnswer, SEATS, tally, type Answer, type SeatId } from "./law.ts";
 import { make } from "./mailbox.ts";
 import { outside, saidYes, WHY_NOT, type State } from "./words.ts";
 
@@ -44,7 +44,7 @@ class Card {
     }
     if (a.clause) {
       const p = make("p", "clause");
-      p.append(make("b", "", a.clause), ` ${LAW[a.clause]!}`);
+      p.append(make("b", "", a.clause), ` ${lawOf(a.clause)}`);
       this.box.append(p);
     }
     this.box.append(make("p", "text", a.text));
