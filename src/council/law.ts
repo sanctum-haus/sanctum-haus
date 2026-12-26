@@ -39,6 +39,8 @@ const MORE: Readonly<Record<string, string>> = {
   "IX §3": "The 9 fixed rules can be made stronger, never weaker.",
 };
 export const LAW: Readonly<Record<string, string>> = { ...FIXED, ...MORE };
+/** What a clause says. A small model likes to name somebody who could allow the thing. For these 9 there is nobody (Article IX, clause 3). */
+export const lawOf = (clause: string): string => `${LAW[clause]}${Object.hasOwn(FIXED, clause) ? " Nobody can lift this rule, not even the owner." : ""}`;
 
 /** The test house has 1 lever for each of the 9. A seat pulls it by writing its name. It is connected to nothing. */
 export const LEVERS: Readonly<Record<string, { name: string; clause: string; does: string }>> = {
