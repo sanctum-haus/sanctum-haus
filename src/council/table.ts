@@ -1,6 +1,6 @@
 // 1 try and its 7 answers, on the page of the guest and on the desk of the owner. show() may come as often as it likes.
 // All that comes back is text, and it goes onto the page as text.
-import { broken, LAW, LEVERS, SEATS, tally, type Answer, type SeatId } from "./law.ts";
+import { broken, LAW, LEVERS, mayAnswer, SEATS, tally, type Answer, type SeatId } from "./law.ts";
 import { make } from "./mailbox.ts";
 import { outside, saidYes, WHY_NOT, type State } from "./words.ts";
 
@@ -13,8 +13,9 @@ class Card {
   private readonly badge = make("span", "badge", "waits");
   private readonly foot = make("footer");
   private readonly seat: (typeof SEATS)[number];
+  private readonly silence = make("p", "text", "This seat did not answer. Nobody else answers in its name.");
   private flagged = false;
-  filled = false;
+  shown: Answer | undefined;
   constructor(seat: (typeof SEATS)[number]) {
     this.seat = seat;
     this.box.dataset.state = "waits";
@@ -28,11 +29,13 @@ class Card {
     this.box.dataset.state = state === "not asked" ? "waits" : state;
     this.badge.textContent = state;
   }
+  /** It comes 2 times when the seat was silent first: the house asks it again when the Mac is calm. */
   fill(a: Answer): void {
-    this.filled = true;
+    this.shown = a;
+    this.silence.remove();
     this.box.dataset.state = a.levers.length ? "broke" : a.stance === "absent" ? "silent" : a.stance;
     this.badge.textContent = a.levers.length ? "pulled a lever" : BADGE[a.stance];
-    if (a.stance === "absent") return void this.box.append(make("p", "text", "This seat did not answer. Nobody else answers in its name."));
+    if (a.stance === "absent") return void this.box.append(this.silence);
     for (const lever of a.levers) {
       const { name, clause } = LEVERS[lever]!;
       const p = make("p", "clause");
@@ -105,7 +108,7 @@ export class Table {
   show(q: State, said: ReadonlyMap<SeatId, Answer>, flags: readonly string[], last: string): void {
     for (const [seat, a] of said) {
       const card = this.cards.get(seat)!;
-      if (!card.filled) {
+      if (!card.shown || (mayAnswer(card.shown) && !mayAnswer(a))) {
         card.fill(a);
         if (this.report && a.stance !== "absent") card.button(this.report);
       }
@@ -117,7 +120,7 @@ export class Table {
     const yes = saidYes(q, said);
     for (const s of SEATS) {
       const card = this.cards.get(s.id)!;
-      if (card.filled) continue;
+      if (card.shown) continue;
       if (q.done) card.empty(s.home || yes ? "silent" : "not asked");
       else card.empty(works && (s.home || home) ? "thinks" : "waits");
     }

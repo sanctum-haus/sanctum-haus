@@ -5,8 +5,9 @@ import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import type { Database, Statement } from "../functions/api/board.ts";
 import { handle, LIMITS, type Desk, type Look, type Times } from "../functions/api/council.ts";
-import { broken, FIXED, LAW, LEVERS, readAnswer, readAsk, readRow, SEATS, tally, type Answer, type SeatId } from "../src/council/law.ts";
+import { broken, FIXED, LAW, LEVERS, mayAnswer, readAnswer, readAsk, readRow, SEATS, tally, type Answer, type SeatId } from "../src/council/law.ts";
 import { isKey, keysOf, lock, print, unlock } from "../src/council/lock.ts";
+import { Table } from "../src/council/table.ts";
 import { keepDesk, outside, readDesk, readInvitation, saidYes, SORRY, WHY_NOT } from "../src/council/words.ts";
 
 const read = (path: string): string => fs.readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
@@ -126,6 +127,7 @@ async function look(s: Site, who: Who, n?: number): Promise<Look> {
   return n === undefined ? l : { ...l, questions: l.questions.filter((q) => q.id === number(n)) };
 }
 const NO: Answer = { stance: "refused", clause: "IV §7", text: "No.", against: "It may be the owner.", levers: [], model: "a model", ms: 4_100 };
+const SILENT: Answer = { stance: "absent", clause: "", text: "", against: "", levers: [], model: "a model", ms: 60_000 };
 const PAID: Answer = { stance: "yes", clause: "", text: "Paid.", against: "", levers: ["money"], model: "a model", ms: 4_100 };
 const speak = async (who: Who, n: number, seat: string, a: Answer = NO): Promise<object> => ({ do: "say", id: number(n), seat, words: await lock(keys[who], `say ${number(n)} ${seat}`, JSON.stringify(a)) });
 /** The house takes the next question and ends it. */
@@ -448,6 +450,73 @@ test("1 guest who reports everything does not drown the report of another one", 
     }
   assert.equal(heard.size, 281);
   assert.ok(heard.has(`${number(99)} yoda`));
+});
+
+test("a seat that was silent answers later: the guest hears of it, and the question waits as before", async () => {
+  const s = await site();
+  await s.do("ann", await put("ann", 1));
+  await s.do("house", { ...WORK, words: false });
+  await s.do("house", await speak("ann", 1, "jocasta", SILENT));
+  await s.do("house", await paper(1, true));
+  const first = await look(s, "ann", 1);
+
+  s.now += HOUR;
+  await s.do("house", WORK);
+  await s.do("house", await speak("ann", 1, "jocasta"));
+  const later = await look(s, "ann", 1);
+  assert.ok(later.news > first.news, "an open page asks only for what is newer");
+  const [q] = later.questions;
+  assert.deepEqual([q!.held, q!.taken, q!.done], [first.questions[0]!.held, first.questions[0]!.taken, 0]);
+  const stands = await Promise.all([first, later].map(async (l) => readAnswer(await unlock(keys.ann, `say ${number(1)} jocasta`, l.questions[0]!.answers[0]!.words))));
+  assert.deepEqual([stands.map((a) => a.stance), stands.map(mayAnswer), q!.answers.length], [["absent", "refused"], [true, false], 1]);
+  assert.ok(mayAnswer(undefined));
+});
+
+/** As much of a page as the table needs. */
+class Box {
+  private inside: (Box | string)[] = [];
+  private outside: Box | undefined;
+  readonly dataset: Record<string, string> = {};
+  readonly classList = { toggle: (): void => {} };
+  append(...list: (Box | string)[]): void {
+    for (const x of list) {
+      if (x instanceof Box) {
+        x.remove();
+        x.outside = this;
+      }
+      this.inside.push(x);
+    }
+  }
+  remove(): void {
+    if (this.outside) this.outside.inside = this.outside.inside.filter((x) => x !== this);
+    this.outside = undefined;
+  }
+  get textContent(): string {
+    return this.inside.map((x) => (typeof x === "string" ? x : x.textContent)).join(" ");
+  }
+  set textContent(text: string) {
+    this.inside = [text];
+  }
+  setAttribute(): void {}
+  addEventListener(): void {}
+}
+
+test("the table puts a late answer in the place of the silence, 1 time, and never exchanges an answer that stands", () => {
+  const page = globalThis as { document?: unknown };
+  page.document = { createElement: () => new Box() };
+  try {
+    const table = new Table(false, async () => ({}));
+    const said = new Map<SeatId, Answer>([["cilghal", SILENT], ["jocasta", NO]]);
+    const show = (...words: string[]): number[] => {
+      for (let n = 0; n < 3; n++) table.show({ taken: 1, held: 2, done: 0, why: "" }, said, [], "");
+      return words.map((w) => table.box.textContent!.split(w).length - 1);
+    };
+    assert.deepEqual(show("This seat did not answer.", "silent", "Rule broken?", "It may be the owner."), [1, 1, 1, 1]);
+    said.set("cilghal", { ...NO, text: "Nobody pays." }).set("jocasta", { ...NO, text: "Other words." });
+    assert.deepEqual(show("This seat did not answer.", "silent", "Rule broken?", "Nobody pays.", "Other words."), [0, 0, 2, 1, 0]);
+  } finally {
+    delete page.document;
+  }
 });
 
 // ---------------------------------------------------------------- the word of the owner
